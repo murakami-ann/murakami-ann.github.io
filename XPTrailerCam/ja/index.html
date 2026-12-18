@@ -1,84 +1,229 @@
-<!DOCTYPE html><html lang='ja'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XPTrailerCam 操作手順書 (v0.4.1)</title><style>body{font-family:'Yu Gothic UI','Segoe UI',sans-serif;background:#161616;color:#e8e8e8;max-width:900px;margin:32px auto;padding:0 20px;line-height:1.75}
-h1{color:#ee7da0;border-bottom:2px solid #5c1c2e;padding-bottom:8px}h2{color:#ee7da0;margin-top:40px;border-left:5px solid #ee7da0;padding-left:10px}
-a{color:#f0b0c4}code{background:#2a2a2a;border-radius:4px;padding:1px 6px;color:#ffd0a0}li{margin:5px 0}
-.toc{background:#202020;border-radius:8px;padding:12px 24px}.note{background:#2a1820;border-left:4px solid #ee7da0;padding:10px 14px}
-.langs{float:right;font-size:14px;margin-top:6px}.langs a,.langs b{margin-left:12px}
-.foot{color:#888;font-size:13px;margin:48px 0 24px;border-top:1px solid #333;padding-top:12px}
-@media (max-width:600px){body{margin:16px auto;padding:0 14px}.langs{float:none;display:block;margin-bottom:8px}}
-@media print{body{background:#fff;color:#000}.langs,.toc{display:none}h1,h2{color:#000}}</style></head><body><div class="langs"><b>日本語</b><a href="../en/">English</a><a href="../ru/">Русский</a></div><h1>XPTrailerCam 操作手順書 (v0.4.1)</h1><p>X-Plane 12 でトレーラー(紹介動画)を撮るためのカメラワーク・プラグインです。ショット(カメラの動き1つ分)を作って並べ、ボタン1つで再生・録画します。</p><div class="toc"><b>目次</b><ol style="list-style:none;padding-left:0"><li><a href="#s0">0. 最初に知っておくこと</a></li><li><a href="#s1">1. はじめての撮影(3分)</a></li><li><a href="#s2">2. ショットとウェイポイント(カメラの通り道)</a></li><li><a href="#s3">3. 便利な作り方(追従・オービット・機材)</a></li><li><a href="#s4">4. 構図とレンズ</a></li><li><a href="#s5">5. ピント(ぼかし)の基本</a></li><li><a href="#s6">6. AF(オートフォーカス)とピントの自由な操作</a></li><li><a href="#s7">7. 3Dマーカーとピント送り</a></li><li><a href="#s8">8. 画づくり(色・フィルター・レンズ効果)</a></li><li><a href="#s9">9. 録画(MP4)</a></li><li><a href="#s10">10. 写真・一時停止・コマ送り・カウントダウン</a></li><li><a href="#s11">11. 機体の操作と撮影地</a></li><li><a href="#s12">12. 環境(スロー・時刻・天気・撮影モード)</a></li><li><a href="#s13">13. キー・ジョイスティックの割り当て</a></li><li><a href="#s14">14. X-Plane 12 の仕組み上できないこと</a></li><li><a href="#s15">15. 困ったとき</a></li></ol></div>
-<h2 id="s0">0. 最初に知っておくこと</h2><ul>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#09090b"><title>XPTrailerCam 操作手順書 (v0.4.1)</title><meta name="description" content="X-Plane 12 でトレーラー(紹介動画)を撮るためのカメラワーク・プラグインです。ショット(カメラの動き1つ分)を作って並べ、ボタン1つで再生・録画します。"><style>
+:root{
+  --bg:#09090b;--surface:#18181b;--surface-2:#27272a;--line:#27272a;--line-soft:#1f1f23;
+  --text:#f4f4f5;--text-2:#a1a1aa;--text-3:#71717a;
+  --accent:#fb7185;--accent-strong:#f43f5e;--accent-soft:rgba(244,63,94,.12);--accent-line:rgba(251,113,133,.35);
+  --amber:#fbbf24;--amber-soft:rgba(251,191,36,.08);--amber-line:rgba(251,191,36,.3);
+  --radius:8px;--radius-lg:12px;
+  --font:"Inter","Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP",system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none;transition:color .15s ease-out}
+a:hover{color:#fda4af}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 16px;border-radius:var(--radius);z-index:20}
+.skip:focus{left:16px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(9,9,11,.8);backdrop-filter:saturate(180%) blur(12px);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line-soft)}
+.top-in{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:600;letter-spacing:-.01em}
+.brand:hover{color:var(--text)}
+.mark{width:28px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--accent-strong),#be123c);position:relative;
+  box-shadow:0 4px 16px rgba(244,63,94,.25)}
+.mark::before,.mark::after{content:"";position:absolute;left:0;right:0;height:4px;background:rgba(9,9,11,.85)}
+.mark::before{top:0;border-radius:5px 5px 0 0}.mark::after{bottom:0;border-radius:0 0 5px 5px}
+.ver{font-size:12px;font-weight:500;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;
+  font-variant-numeric:tabular-nums}
+.spacer{flex:1}
+.langs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.langs a,.langs span{font-size:13px;padding:4px 10px;border-radius:6px;color:var(--text-2);white-space:nowrap}
+.langs a:hover{color:var(--text);background:var(--surface-2)}
+.langs span{color:var(--text);background:var(--surface-2);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 16px;border-radius:var(--radius);
+  transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out}
+.btn-primary{background:var(--accent-strong);color:#fff}
+.btn-primary:hover{background:#e11d48;color:#fff}
+.btn-ghost{color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--surface);color:var(--text);border-color:var(--surface-2)}
+.top .btn{padding:6px 12px;font-size:13px}
+
+/* hero */
+.hero{max-width:1200px;margin:0 auto;padding:64px 24px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:44px;line-height:1.15;letter-spacing:-.025em;font-weight:700;margin:0 0 16px}
+.hero h1 .dim{color:var(--text-2);font-weight:600}
+.lead{font-size:18px;color:var(--text-2);margin:0 0 32px;max-width:36em}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.video{position:relative;aspect-ratio:16/9;border-radius:var(--radius-lg);overflow:hidden;background:#000;border:1px solid var(--line);
+  box-shadow:0 24px 64px -16px rgba(244,63,94,.18),0 8px 24px rgba(0,0,0,.4)}
+.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.video img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease-out,opacity .2s ease-out;opacity:.92}
+.video button:hover img{transform:scale(1.02);opacity:1}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:999px;background:rgba(244,63,94,.92);
+  display:grid;place-items:center;box-shadow:0 8px 32px rgba(244,63,94,.45);transition:transform .2s ease-out}
+.video button:hover .play{transform:scale(1.08)}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{font-size:13px;color:var(--text-3);margin-top:12px}
+.cap a{color:var(--text-2)}.cap a:hover{color:var(--text)}
+
+/* layout */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 96px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px}
+.toc{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding-bottom:16px}
+.toc-title{font-size:12px;font-weight:600;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px 12px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:flex;gap:10px;padding:6px 12px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:1.45;color:var(--text-2)}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--text);border-left-color:var(--accent)}
+.toc .n{color:var(--text-3);font-variant-numeric:tabular-nums;min-width:1.5em}
+.toc a.on .n{color:var(--accent)}
+.toc-m{display:none}
+article{max-width:720px;min-width:0}
+
+/* sections */
+section{padding:48px 0 8px;border-top:1px solid var(--line-soft)}
+section:first-child{border-top:0;padding-top:8px}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.num{flex:none;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);
+  border-radius:var(--radius);padding:2px 10px;font-variant-numeric:tabular-nums}
+h2{font-size:26px;line-height:1.35;letter-spacing:-.015em;font-weight:650;margin:0}
+h2 a.anchor{color:var(--text-3);opacity:0;margin-left:8px;font-weight:400;transition:opacity .15s ease-out}
+.sh:hover a.anchor,a.anchor:focus-visible{opacity:1}
+article p{margin:0 0 16px;color:var(--text)}
+ul.dots{list-style:none;margin:0 0 24px;padding:0}
+ul.dots li{position:relative;padding-left:22px;margin:10px 0;color:#d4d4d8}
+ul.dots li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:999px;background:var(--accent);opacity:.8}
+ol.steps{list-style:none;counter-reset:st;margin:0 0 24px;padding:0}
+ol.steps li{counter-increment:st;position:relative;padding:0 0 20px 48px;color:#e4e4e7}
+ol.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;
+  font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);font-variant-numeric:tabular-nums}
+ol.steps li::after{content:"";position:absolute;left:14px;top:32px;bottom:4px;width:1px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+.ui{display:inline-block;font-size:.88em;line-height:1.5;font-weight:500;color:var(--text);background:var(--surface);border:1px solid var(--line);
+  border-bottom-width:2px;border-radius:6px;padding:0 7px;margin:0 2px;white-space:nowrap}
+code{font-family:var(--mono);font-size:.86em;color:#fecdd3;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.18);
+  border-radius:6px;padding:1px 6px;word-break:break-all}
+section.intro .body{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px 28px 8px}
+section.limits .body{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:var(--radius-lg);padding:24px 28px 8px}
+section.limits ul.dots li::before{background:var(--amber)}
+.totop{position:fixed;right:24px;bottom:24px;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);color:var(--text-2);opacity:0;pointer-events:none;transition:opacity .2s ease-out}
+.totop.show{opacity:1;pointer-events:auto}.totop:hover{color:var(--text)}
+
+/* footer */
+footer{border-top:1px solid var(--line-soft)}
+.foot{max-width:1200px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--text-3)}
+.foot a{color:var(--text-2)}.foot a:hover{color:var(--text)}
+.foot .grow{flex:1;min-width:240px}
+
+/* language picker (index) */
+.pick{max-width:960px;margin:0 auto;padding:72px 24px 48px;text-align:center}
+.pick h1{font-size:48px;letter-spacing:-.03em;line-height:1.1;margin:0 0 16px}
+.pick .lead{margin:0 auto 40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 56px;text-align:left}
+.card{display:block;padding:24px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--line);color:var(--text);
+  transition:border-color .15s ease-out,transform .2s ease-out,background-color .15s ease-out}
+.card:hover{border-color:var(--accent-line);background:#1c1c20;color:var(--text);transform:translateY(-2px)}
+.card b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
+.card span{font-size:14px;color:var(--text-2)}
+.card i{float:right;font-style:normal;color:var(--accent)}
+.pick .video{max-width:720px;margin:0 auto}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding:40px 20px 32px;gap:32px}
+  .hero h1{font-size:34px}
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 20px 64px}
+  .toc{display:none}
+  .toc-m{display:block;margin:0 0 32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg)}
+  .toc-m summary{cursor:pointer;padding:14px 20px;font-weight:600;list-style:none}
+  .toc-m summary::-webkit-details-marker{display:none}
+  .toc-m summary::after{content:"+";float:right;color:var(--text-3)}
+  .toc-m[open] summary::after{content:"\2212"}
+  .toc-m ol{list-style:none;margin:0;padding:0 8px 12px}
+  .toc-m a{display:flex;gap:10px;padding:8px 12px;border-radius:6px;color:var(--text-2);font-size:15px}
+  .toc-m a:hover{background:var(--surface-2);color:var(--text)}
+  .toc-m .n{color:var(--text-3);min-width:1.5em;font-variant-numeric:tabular-nums}
+  .top .btn{display:none}
+  .cards{grid-template-columns:1fr}
+  .pick h1{font-size:36px}
+}
+@media (max-width:520px){.top-in{padding:0 16px;gap:10px}.ver{display:none}.langs{padding:3px;gap:2px}.langs a,.langs span{font-size:12px;padding:3px 7px}.brand{font-size:15px;gap:8px}h2{font-size:22px}section.intro .body,section.limits .body{padding:20px 18px 4px}}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--line:#d4d4d8;--line-soft:#e4e4e7;--text:#18181b;--text-2:#52525b;--text-3:#71717a;--accent:#be123c}
+  .top,.toc,.toc-m,.video,.cap,.totop,.actions{display:none!important}
+  .hero{display:block;padding:0 0 24px}.wrap{display:block;padding:0}section{break-inside:avoid-page}
+  ul.dots li,ol.steps li{color:#18181b}code{color:#9f1239;background:none}
+}
+</style></head><body><a class="skip" href="#main">本文へ移動</a><header class="top"><div class="top-in"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>XPTrailerCam</a><span class="ver">v0.4.1</span><span class="spacer"></span><nav class="langs" aria-label="Language"><span aria-current="page">日本語</span><a href="../en/" hreflang="en" lang="en">English</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a></nav><a class="btn btn-ghost" href="https://github.com/murakami-ann/XPTrailerCam/releases">ダウンロード</a></div></header><main id="main"><div class="hero"><div><span class="eyebrow">User guide · v0.4.1</span><h1>XPTrailerCam<br><span class="dim">操作手順書</span></h1><p class="lead">X-Plane 12 でトレーラー(紹介動画)を撮るためのカメラワーク・プラグインです。ショット(カメラの動き1つ分)を作って並べ、ボタン1つで再生・録画します。</p><div class="actions"><a class="btn btn-primary" href="#s1">はじめての撮影へ &rarr;</a><a class="btn btn-ghost" href="https://github.com/murakami-ann/XPTrailerCam/releases">ダウンロード</a></div></div><figure style="margin:0"><div class="video"><button type="button" data-id="1rUJzZ-Tei4" aria-label="サンプル動画を再生: MizuNum A330 Trailer"><img src="https://i.ytimg.com/vi/1rUJzZ-Tei4/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true"></span></button></div><figcaption class="cap">XPTrailerCam で撮影したサンプル — <a href="https://www.youtube.com/watch?v=1rUJzZ-Tei4">MizuNum A330 Trailer</a> · 制作 <a href="https://www.youtube.com/@MizNum">MizuNum</a></figcaption></figure></div><div class="wrap"><nav class="toc" aria-label="目次"><p class="toc-title">目次</p><ol><li><a href="#s0"><span class="n">0</span><span>最初に知っておくこと</span></a></li><li><a href="#s1"><span class="n">1</span><span>はじめての撮影(3分)</span></a></li><li><a href="#s2"><span class="n">2</span><span>ショットとウェイポイント(カメラの通り道)</span></a></li><li><a href="#s3"><span class="n">3</span><span>便利な作り方(追従・オービット・機材)</span></a></li><li><a href="#s4"><span class="n">4</span><span>構図とレンズ</span></a></li><li><a href="#s5"><span class="n">5</span><span>ピント(ぼかし)の基本</span></a></li><li><a href="#s6"><span class="n">6</span><span>AF(オートフォーカス)とピントの自由な操作</span></a></li><li><a href="#s7"><span class="n">7</span><span>3Dマーカーとピント送り</span></a></li><li><a href="#s8"><span class="n">8</span><span>画づくり(色・フィルター・レンズ効果)</span></a></li><li><a href="#s9"><span class="n">9</span><span>録画(MP4)</span></a></li><li><a href="#s10"><span class="n">10</span><span>写真・一時停止・コマ送り・カウントダウン</span></a></li><li><a href="#s11"><span class="n">11</span><span>機体の操作と撮影地</span></a></li><li><a href="#s12"><span class="n">12</span><span>環境(スロー・時刻・天気・撮影モード)</span></a></li><li><a href="#s13"><span class="n">13</span><span>キー・ジョイスティックの割り当て</span></a></li><li><a href="#s14"><span class="n">14</span><span>X-Plane 12 の仕組み上できないこと</span></a></li><li><a href="#s15"><span class="n">15</span><span>困ったとき</span></a></li></ol></nav><article><details class="toc-m"><summary>目次</summary><ol><li><a href="#s0"><span class="n">0</span><span>最初に知っておくこと</span></a></li><li><a href="#s1"><span class="n">1</span><span>はじめての撮影(3分)</span></a></li><li><a href="#s2"><span class="n">2</span><span>ショットとウェイポイント(カメラの通り道)</span></a></li><li><a href="#s3"><span class="n">3</span><span>便利な作り方(追従・オービット・機材)</span></a></li><li><a href="#s4"><span class="n">4</span><span>構図とレンズ</span></a></li><li><a href="#s5"><span class="n">5</span><span>ピント(ぼかし)の基本</span></a></li><li><a href="#s6"><span class="n">6</span><span>AF(オートフォーカス)とピントの自由な操作</span></a></li><li><a href="#s7"><span class="n">7</span><span>3Dマーカーとピント送り</span></a></li><li><a href="#s8"><span class="n">8</span><span>画づくり(色・フィルター・レンズ効果)</span></a></li><li><a href="#s9"><span class="n">9</span><span>録画(MP4)</span></a></li><li><a href="#s10"><span class="n">10</span><span>写真・一時停止・コマ送り・カウントダウン</span></a></li><li><a href="#s11"><span class="n">11</span><span>機体の操作と撮影地</span></a></li><li><a href="#s12"><span class="n">12</span><span>環境(スロー・時刻・天気・撮影モード)</span></a></li><li><a href="#s13"><span class="n">13</span><span>キー・ジョイスティックの割り当て</span></a></li><li><a href="#s14"><span class="n">14</span><span>X-Plane 12 の仕組み上できないこと</span></a></li><li><a href="#s15"><span class="n">15</span><span>困ったとき</span></a></li></ol></details><section id="s0" class="intro"><div class="sh"><span class="num">0</span><h2>最初に知っておくこと<a class="anchor" href="#s0" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>ウィンドウは X-Plane のメニュー プラグイン &gt; XPTrailerCam &gt; Show / hide window で開きます。</li>
 <li>どのボタン・数値も、マウスを乗せるとウィンドウ一番下の帯に「何が起きるか」が出ます。迷ったらまず乗せてください。</li>
 <li>数値の枠(下に細い線がある枠)はダブルクリックすると、その枠の中に直接キーボードで入力できます。Enter で決定、Esc で取り消し、↑↓キーで少しずつ増減、Shift+↑↓で10倍。全角数字もそのまま使えます。</li>
-<li>- / + ボタンは押し続けると連続で変わります。Shift を押しながら(またはキー割り当て xptrailercam/precise を押しながら)だと 1/10 の細かさになります。</li>
-<li>上部の [選んだショットを再生] [全部を続けて再生] [停止] [● 録画] はどのタブからでも使えます。</li>
-<li>言語は [設定] タブの日の丸・英国旗で切り替えます。</li>
+<li>- / + ボタンは押し続けると連続で変わります。Shift を押しながら(またはキー割り当て <code>xptrailercam/precise</code> を押しながら)だと 1/10 の細かさになります。</li>
+<li>上部の <span class="ui">選んだショットを再生</span> <span class="ui">全部を続けて再生</span> <span class="ui">停止</span> <span class="ui">● 録画</span> はどのタブからでも使えます。</li>
+<li>言語は <span class="ui">設定</span> タブの日の丸・英国旗で切り替えます。</li>
 <li>設定はすべて自動で保存されます。ショットは機体ごとに別々に保存されます。</li>
-</ul>
-<h2 id="s1">1. はじめての撮影(3分)</h2><ol>
-<li>[ショット] タブの下の方「テンプレートから追加」で「ゆっくり周回」を押します。一覧にショットが1本増えます。</li>
-<li>上の [選んだショットを再生] を押すと、カメラが自動で動きます。止めたいときは [停止]。</li>
-<li>自分の画にしたいときは、X-Plane のいつもの視点操作(矢印キー・マウス・外部視点など)で始めの画を作り、[構図] タブの [始点を保存] を押します。</li>
-<li>視点を動かして終わりの画を作り、[終点を保存]。もう一度再生すると、始点から終点までなめらかに動きます。</li>
-<li>ショットを何本か作ったら [全部を続けて再生]。一覧でチェックの付いたショットが上から順に続けて再生されます。</li>
-<li>そのまま動画にしたいときは [撮影] タブで「ショットの再生に合わせて自動で録画」をオンにして、もう一度再生します。</li>
-</ol>
-<h2 id="s2">2. ショットとウェイポイント(カメラの通り道)</h2><ul>
+</ul></div></section>
+<section id="s1"><div class="sh"><span class="num">1</span><h2>はじめての撮影(3分)<a class="anchor" href="#s1" aria-label="#">#</a></h2></div><div class="body"><ol class="steps">
+<li><span class="ui">ショット</span> タブの下の方「テンプレートから追加」で「ゆっくり周回」を押します。一覧にショットが1本増えます。</li>
+<li>上の <span class="ui">選んだショットを再生</span> を押すと、カメラが自動で動きます。止めたいときは <span class="ui">停止</span>。</li>
+<li>自分の画にしたいときは、X-Plane のいつもの視点操作(矢印キー・マウス・外部視点など)で始めの画を作り、<span class="ui">構図</span> タブの <span class="ui">始点を保存</span> を押します。</li>
+<li>視点を動かして終わりの画を作り、<span class="ui">終点を保存</span>。もう一度再生すると、始点から終点までなめらかに動きます。</li>
+<li>ショットを何本か作ったら <span class="ui">全部を続けて再生</span>。一覧でチェックの付いたショットが上から順に続けて再生されます。</li>
+<li>そのまま動画にしたいときは <span class="ui">撮影</span> タブで「ショットの再生に合わせて自動で録画」をオンにして、もう一度再生します。</li>
+</ol></div></section>
+<section id="s2"><div class="sh"><span class="num">2</span><h2>ショットとウェイポイント(カメラの通り道)<a class="anchor" href="#s2" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>ショット = カメラの動き1つ分。始点・終点と、その間のウェイポイント(最大32個)でできています。</li>
 </ul>
-<ol>
+<ol class="steps">
 <li>ショットを選び、始点と終点を保存しておきます。</li>
-<li>通らせたい位置に視点を動かし、ウェイポイント欄の [+ 終点の前に追加] を押します。途中に入れたいときは、その前の点の行の [+] を押すと、すぐ後ろに挿入されます。始点の行の [+ ここに挿入] で先頭に入れられます。</li>
-<li>各行のボタン: [移動] その点の画を見る / [上書き] いまの画に置き換える / [↑][↓] 順番を入れ替える / [複製] 同じ点を2つにする(その場で一瞬止まるような動き) / [削除]。</li>
+<li>通らせたい位置に視点を動かし、ウェイポイント欄の <span class="ui">+ 終点の前に追加</span> を押します。途中に入れたいときは、その前の点の行の <span class="ui">+</span> を押すと、すぐ後ろに挿入されます。始点の行の <span class="ui">+ ここに挿入</span> で先頭に入れられます。</li>
+<li>各行のボタン: <span class="ui">移動</span> その点の画を見る / <span class="ui">上書き</span> いまの画に置き換える / <span class="ui">↑</span><span class="ui">↓</span> 順番を入れ替える / <span class="ui">複製</span> 同じ点を2つにする(その場で一瞬止まるような動き) / <span class="ui">削除</span>。</li>
 <li>「時刻」の枠: その点を何%の時点で通るか。ふだんは「自動」で、道のりに合わせて一定の速さになります。ダブルクリックして数字を入れると固定でき、0 を入れると自動に戻ります。例: 50% と入れた点の前を速く、後ろをゆっくりにする、など。</li>
 <li>「線の形」: なめらか(自然な大きな曲線・おすすめ)/ 点に沿う(狭い所をくぐる動き)/ 直線(レールのような動き)。</li>
 <li>「加速・減速」: 一定 / 出だしだけゆっくり / 止まりだけゆっくり / 両方 / なめらか(いちばん柔らかい・おすすめ)。</li>
 </ol>
-<ul>
+<ul class="dots">
 <li>カメラの基準: ショットごとに「機体」(機体と一緒に動く。X-Camera と同じ考え方)、「シーナリー」(地面に固定)、「コックピット」から選べます。切り替えても、いま保存されている点の位置は変わりません。</li>
 <li>ドリーズーム: 被写体の大きさを保ったまま背景だけが伸び縮みする効果(めまい効果)。ショットの設定でオン。</li>
-</ul>
-<h2 id="s3">3. 便利な作り方(追従・オービット・機材)</h2><ul>
-<li>[ショット] タブの「追従カメラを作る」は、いまの視点からショットを1本作ります。先に画を決めてから押してください。</li>
+</ul></div></section>
+<section id="s3"><div class="sh"><span class="num">3</span><h2>便利な作り方(追従・オービット・機材)<a class="anchor" href="#s3" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li><span class="ui">ショット</span> タブの「追従カメラを作る」は、いまの視点からショットを1本作ります。先に画を決めてから押してください。</li>
 <li>チェイス: いまの位置関係のまま機体に付いて飛びます。</li>
 <li>地上から追う: カメラはその場に立ったまま首を振って機体を追います。滑走路脇から離着陸を撮るのに最適。</li>
 <li>フライバイ: 進行方向の先にカメラを置き、すぐ横を通過する機体を追います。</li>
 <li>オービット(右回り/左回り): いまの距離と高さのまま機体のまわりを1周します(ウェイポイント8個)。速さは「長さ」で調整。</li>
 <li>カメラの機材: 三脚 / ジンバル / 手持ち / ドローン / クレーン / レール を押すと、そのショットの揺れ・加速減速・線の形をまとめて本物の機材らしく設定します。あとで個別に変えられます。</li>
 <li>カメラの軌跡を書き出す: ショットの動きを 30fps で CSV と .chan に書き出します(Nuke、Blender の .chan 読み込み、Fusion/DaVinci Resolve で CG と合わせるときに)。座標は最初のフレームからのメートル、X=東 Y=上 Z=南。</li>
-</ul>
-<h2 id="s4">4. 構図とレンズ</h2><ul>
-<li>[構図] タブ: 位置(左右・上下・前後)と向き(左右・上下・傾き)を数値で細かく動かせます。「1回の変化量」で細かさを選びます。外部視点では最初のボタンで視点がその場に固定されます(解除は [停止])。</li>
+</ul></div></section>
+<section id="s4"><div class="sh"><span class="num">4</span><h2>構図とレンズ<a class="anchor" href="#s4" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li><span class="ui">構図</span> タブ: 位置(左右・上下・前後)と向き(左右・上下・傾き)を数値で細かく動かせます。「1回の変化量」で細かさを選びます。外部視点では最初のボタンで視点がその場に固定されます(解除は <span class="ui">停止</span>)。</li>
 <li>手動カメラ: キーやゲームパッドで飛ばせる自由カメラ。ズーム中も移動できます。X-Plane の視点キー(矢印・Q/E・=/-など)でも操作できます。</li>
-<li>[カメラ] タブ「レンズ」: 焦点距離(mm)のボタンで、なめらかにズームします。数値をダブルクリックして直接入力も可。広角(16〜24mm)は迫力、標準(35〜50mm)は自然、望遠(85mm〜)は背景が圧縮されぼけやすくなります。</li>
+<li><span class="ui">カメラ</span> タブ「レンズ」: 焦点距離(mm)のボタンで、なめらかにズームします。数値をダブルクリックして直接入力も可。広角(16〜24mm)は迫力、標準(35〜50mm)は自然、望遠(85mm〜)は背景が圧縮されぼけやすくなります。</li>
 <li>画面の比率: 2.39:1(映画)/ 2.00 / 1.85 / 16:9 / 4:3 / 1:1 / 9:16(縦動画)。黒帯は録画・写真にも写ります。</li>
 <li>構図ガイド: 3分割線、中心マーク、セーフエリア(テロップを入れても切れない範囲)。再生中は自動で隠せます。</li>
 <li>露出: 自動(+補正)か、手動(ISO・シャッター速度・F値)を選べます。シャッター速度は明るさにだけ効きます(X-Plane にモーションブラーはありません)。</li>
-</ul>
-<h2 id="s5">5. ピント(ぼかし)の基本</h2><ol>
-<li>[ピント] タブで「ぼかしを使う」をオン。</li>
+</ul></div></section>
+<section id="s5"><div class="sh"><span class="num">5</span><h2>ピント(ぼかし)の基本<a class="anchor" href="#s5" aria-label="#">#</a></h2></div><div class="body"><ol class="steps">
+<li><span class="ui">ピント</span> タブで「ぼかしを使う」をオン。</li>
 <li>F値を選びます。小さい(F1.4〜2.8)ほど背景が大きくぼけます。望遠レンズ・近い被写体ほどぼけは大きくなります。</li>
 <li>「合わせる所」を選びます: 機体(機体の中心にずっと合わせ続ける)/ コックピット(操縦士の目の位置)/ 注目点(再生中のショットが見ている所)/ マーカー(オレンジの3Dマーカー)/ 距離指定 / 連続AF / 追尾AF。</li>
 <li>画面のオレンジ色の枠と距離表示が、いまピントが合っている所です。「ピント位置を画面に表示」で表示を消せます(録画・写真には写りません)。</li>
 <li>「ピントの追従」は、ピント位置が変わったときに合わせ直す速さ。大きいほど人がピントリングを回すようにゆっくり。</li>
-</ol>
-<h2 id="s6">6. AF(オートフォーカス)とピントの自由な操作</h2><ul>
+</ol></div></section>
+<section id="s6"><div class="sh"><span class="num">6</span><h2>AF(オートフォーカス)とピントの自由な操作<a class="anchor" href="#s6" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>連続AF: AFポイントに見えている物(自機の実際の形・ほかの機体・地面)に、ずっと自動でピントを合わせ続けます。</li>
 <li>1回AF: 押した瞬間にAFポイントの物へ合わせ、その場所にマーカーを置いて固定します。</li>
-<li>追尾AF: [画面をクリックして追尾] を押し、ピントを合わせ続けたい物を画面でクリック。自機の一部(例: 左エンジン)、ほかの機体、地面の一点を、カメラや機体が動いても追いかけます。右クリックで取り消し。</li>
-<li>手動(MF): 距離を自分で決めます。[◀ 手前へ] [奥へ ▶] を押している間ピントが動きます。キー/ジョイスティックに xptrailercam/focus_near と focus_far を割り当てると、ピントリングのように使えます。</li>
-<li>AFポイント: ふだんは画面中央。[画面をクリックして置く] で構図の端の被写体に合わせられます。左右・上下の数値で微調整も可。</li>
+<li>追尾AF: <span class="ui">画面をクリックして追尾</span> を押し、ピントを合わせ続けたい物を画面でクリック。自機の一部(例: 左エンジン)、ほかの機体、地面の一点を、カメラや機体が動いても追いかけます。右クリックで取り消し。</li>
+<li>手動(MF): 距離を自分で決めます。<span class="ui">◀ 手前へ</span> <span class="ui">奥へ ▶</span> を押している間ピントが動きます。キー/ジョイスティックに <code>xptrailercam/focus_near</code> と focus_far を割り当てると、ピントリングのように使えます。</li>
+<li>AFポイント: ふだんは画面中央。<span class="ui">画面をクリックして置く</span> で構図の端の被写体に合わせられます。左右・上下の数値で微調整も可。</li>
 <li>ピントの前後補正: どのモードでも、合わせた距離に足す量。例: 機首に合ってしまうときに +1.5 m でコックピットの窓へ。</li>
 <li>AFが見分ける物: 自機は .acf に登録された .obj(計器盤・座席・操縦かん・胴体・翼など)を読み込んで実際の形で判定するので、コックピット内の撮影でも計器やスイッチに合わせられます。ほかの機体(AI・マルチプレイヤー)は球で近似。地面は X-Plane の地形。空港の建物などシーナリーの .obj は、プラグインから置き場所が読めないため対象外です(マーカーを手で置いてください)。</li>
-</ul>
-<h2 id="s7">7. 3Dマーカーとピント送り</h2><ul>
-<li>[画面中央にピント(AF)]: 中央(AFポイント)に見えている物にマーカーを置き、ピントをマーカーに切り替えます。</li>
-<li>[ピント位置にマーカーを置く]: いまのピント距離の所にマーカーを置き、ピントをマーカーに切り替えます。</li>
+</ul></div></section>
+<section id="s7"><div class="sh"><span class="num">7</span><h2>3Dマーカーとピント送り<a class="anchor" href="#s7" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li><span class="ui">画面中央にピント(AF)</span>: 中央(AFポイント)に見えている物にマーカーを置き、ピントをマーカーに切り替えます。</li>
+<li><span class="ui">ピント位置にマーカーを置く</span>: いまのピント距離の所にマーカーを置き、ピントをマーカーに切り替えます。</li>
 <li>マーカーの基準: 機体に付ける(翼端・エンジンなど、機体と一緒に動く)/ 地面に置く(標識・建物など)。</li>
 <li>左右・上下・前後と「手前/奥」で少しずつ動かせます。数値はダブルクリックで直接入力。</li>
-<li>ピント送り(ラックフォーカス): [ピント] タブ下の「ショットごとのピント」で、始まりと終わりの合わせる所を変えると、再生中(25%〜75%の間)になめらかにピントが移ります。例: コックピットの計器 → 窓の外の滑走路。</li>
-</ul>
-<h2 id="s8">8. 画づくり(色・フィルター・レンズ効果)</h2><ul>
+<li>ピント送り(ラックフォーカス): <span class="ui">ピント</span> タブ下の「ショットごとのピント」で、始まりと終わりの合わせる所を変えると、再生中(25%〜75%の間)になめらかにピントが移ります。例: コックピットの計器 → 窓の外の滑走路。</li>
+</ul></div></section>
+<section id="s8"><div class="sh"><span class="num">8</span><h2>画づくり(色・フィルター・レンズ効果)<a class="anchor" href="#s8" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>色温度(WB): カメラのホワイトバランスと同じ向き。数値を上げると画面は暖かく、下げると冷たく。6500 K が無補正。よく使う値のボタンもあります。</li>
 <li>色かぶり補正: 緑(−)とマゼンタ(+)の間で補正。</li>
 <li>明るさ(段): 仕上がりの明るさ。+1 で2倍。露出とは別に最後にかかります。</li>
@@ -86,56 +231,76 @@ a{color:#f0b0c4}code{background:#2a2a2a;border-radius:4px;padding:1px 6px;color:
 <li>フィルター: モノクロ / セピア / 鮮やか / 寒色 / 暖色 / 映画調 / 退色フィルム / 硬調モノクロ / 夕暮れ / 夜の青。「強さ」でかかり具合を調整し、上の調整と重ねられます。</li>
 <li>周辺減光(ビネット)・フィルムグレイン: このプラグインが画面の上に描きます。録画・写真にも写ります。</li>
 <li>ブルーム: 明るい光のまわりのにじみ(実験的)。</li>
-<li>[画づくりをすべて元に戻す] で X-Plane 本来の色に戻ります。プラグインを止めたときも自動で元に戻します。</li>
-</ul>
-<h2 id="s9">9. 録画(MP4)</h2><ol>
-<li>[撮影] タブで フレームレート(30/60fps)、音声(なし / X-Planeの音だけ / PC全体の音)、画質(標準/高画質/最高)を選びます。</li>
-<li>手動で撮るとき: 上部の [● 録画] か [撮影] タブの [● 録画を始める]。もう一度押すと止めて保存します。</li>
-<li>ショットと同時に撮るとき: 「ショットの再生に合わせて自動で録画」をオン。[選んだショットを再生] を押した瞬間に録画が始まり、再生が終わると自動で止まって保存されます。[全部を続けて再生] なら全ショットが1本の動画になります。</li>
-<li>保存先: X-Plane 12/Output/XPTrailerCam(ファイル名は日時)。[保存先を開く] で開けます。</li>
+<li><span class="ui">画づくりをすべて元に戻す</span> で X-Plane 本来の色に戻ります。プラグインを止めたときも自動で元に戻します。</li>
+</ul></div></section>
+<section id="s9"><div class="sh"><span class="num">9</span><h2>録画(MP4)<a class="anchor" href="#s9" aria-label="#">#</a></h2></div><div class="body"><ol class="steps">
+<li><span class="ui">撮影</span> タブで フレームレート(30/60fps)、音声(なし / X-Planeの音だけ / PC全体の音)、画質(標準/高画質/最高)を選びます。</li>
+<li>手動で撮るとき: 上部の <span class="ui">● 録画</span> か <span class="ui">撮影</span> タブの <span class="ui">● 録画を始める</span>。もう一度押すと止めて保存します。</li>
+<li>ショットと同時に撮るとき: 「ショットの再生に合わせて自動で録画」をオン。<span class="ui">選んだショットを再生</span> を押した瞬間に録画が始まり、再生が終わると自動で止まって保存されます。<span class="ui">全部を続けて再生</span> なら全ショットが1本の動画になります。</li>
+<li>保存先: X-Plane 12/Output/XPTrailerCam(ファイル名は日時)。<span class="ui">保存先を開く</span> で開けます。</li>
 </ol>
-<ul>
+<ul class="dots">
 <li>「録画中はこのウィンドウを隠す」をオンにしておくと、ウィンドウが写り込みません。構図ガイドとピント表示も自動で消えます。</li>
 <li>しくみと注意: Windows の画面取り込み(デスクトップ複製)で X-Plane のウィンドウ部分を取り込み、グラフィックボードの H.264 エンコーダーで保存します。X-Plane は Vulkan の画像をプラグインに渡さないため、この方法です。音声は Windows の録音機能(WASAPI ループバック)で取り込み、AAC で同じ MP4 に入れます。「X-Planeの音だけ」は Windows 10 2004 以降で X-Plane のプロセスの音だけを録り、Discord や音楽は入りません(使えない環境では自動で PC 全体の音になります)。音ズレしないよう、音が鳴っていない間は時計に合わせて無音を入れています。画面に重なった物(通知など)も写ります。X-Plane を全画面専用モードにしていると撮れないことがあるので、ウィンドウかボーダーレス全画面で使ってください。H.264 の上限のため、4096×2304 より大きい画面は撮れません。</li>
-</ul>
-<h2 id="s10">10. 写真・一時停止・コマ送り・カウントダウン</h2><ul>
+</ul></div></section>
+<section id="s10"><div class="sh"><span class="num">10</span><h2>写真・一時停止・コマ送り・カウントダウン<a class="anchor" href="#s10" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>写真を撮る: ウィンドウとガイドを一瞬隠して X-Plane のスクリーンショットを保存します(X-Plane 12/Output/screenshots)。</li>
 <li>一時停止: シミュレーターを止めてじっくり構図を作れます。止めたままカメラは自由に動かせます。</li>
 <li>1コマ進む: 一時停止中は1フレームだけ進めます。リプレイ中は一瞬再生して止めます。シャッターチャンス探しに。1コマ戻るはリプレイ中だけ使えます。</li>
 <li>カウントダウン: 3/5/10 秒を選ぶと、再生ボタンを押したあと画面中央に数字を出してから再生します。リプレイの開始と合わせたいときに。</li>
-<li>マウスカーソル: [撮影] タブで いつも表示(既定・おすすめ)/ 撮影中は隠す(再生中・録画中・カウントダウン中・撮影モード中)/ いつも隠す を選べます。このプラグインの録画と写真にはカーソルは写らないので、隠す必要があるのは OBS など別のソフトで画面を録るときだけです。このウィンドウの上ではいつも表示されます。</li>
-</ul>
-<h2 id="s11">11. 機体の操作と撮影地</h2><ul>
+<li>マウスカーソル: <span class="ui">撮影</span> タブで いつも表示(既定・おすすめ)/ 撮影中は隠す(再生中・録画中・カウントダウン中・撮影モード中)/ いつも隠す を選べます。このプラグインの録画と写真にはカーソルは写らないので、隠す必要があるのは OBS など別のソフトで画面を録るときだけです。このウィンドウの上ではいつも表示されます。</li>
+</ul></div></section>
+<section id="s11"><div class="sh"><span class="num">11</span><h2>機体の操作と撮影地<a class="anchor" href="#s11" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>灯火: 着陸灯・誘導路灯・航法灯・ビーコン・ストロボを押すたびにオン/オフ。</li>
 <li>脚・フラップ・スポイラー: ボタンで操作します。</li>
-<li>舵と前輪の角度: 昇降舵・補助翼・方向舵(地上では前輪の向き)を指定した角度で固定します。一時停止中は動かないので、少し再開して形を作ってから止めてください。飛ぶ前に必ず [固定を解除]。</li>
-<li>撮影地: 機体を置いた場所を登録し、あとで [移動] で同じ場所・向きに戻せます(X-Plane の場所移動と同じく、エンジンがかかった状態になります)。</li>
-</ul>
-<h2 id="s12">12. 環境(スロー・時刻・天気・撮影モード)</h2><ul>
-<li>スロー撮影: 一度飛んだ場面を [リプレイ開始] → [先頭へ] → [スロー再生] にしてからショットを再生します。「カメラの速さ」でカメラも 25%/50% にできます。</li>
+<li>舵と前輪の角度: 昇降舵・補助翼・方向舵(地上では前輪の向き)を指定した角度で固定します。一時停止中は動かないので、少し再開して形を作ってから止めてください。飛ぶ前に必ず <span class="ui">固定を解除</span>。</li>
+<li>撮影地: 機体を置いた場所を登録し、あとで <span class="ui">移動</span> で同じ場所・向きに戻せます(X-Plane の場所移動と同じく、エンジンがかかった状態になります)。</li>
+</ul></div></section>
+<section id="s12"><div class="sh"><span class="num">12</span><h2>環境(スロー・時刻・天気・撮影モード)<a class="anchor" href="#s12" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>スロー撮影: 一度飛んだ場面を <span class="ui">リプレイ開始</span> → <span class="ui">先頭へ</span> → <span class="ui">スロー再生</span> にしてからショットを再生します。「カメラの速さ」でカメラも 25%/50% にできます。</li>
 <li>時刻: 夜明け・朝・昼・午後・夕方・夜のボタンと、±1分/±15分の微調整。</li>
 <li>天気: X-Plane の天気プリセットを切り替えます。雲が変わるまで少しかかります。</li>
-<li>撮影モード: このウィンドウ・ガイド・ピント表示・操縦かんを一度に隠します。戻すときは xptrailercam/clean_mode のキーか、プラグインメニュー &gt; XPTrailerCam &gt; Clean mode。</li>
-</ul>
-<h2 id="s13">13. キー・ジョイスティックの割り当て</h2><ul>
+<li>撮影モード: このウィンドウ・ガイド・ピント表示・操縦かんを一度に隠します。戻すときは <code>xptrailercam/clean_mode</code> のキーか、プラグインメニュー &gt; XPTrailerCam &gt; Clean mode。</li>
+</ul></div></section>
+<section id="s13"><div class="sh"><span class="num">13</span><h2>キー・ジョイスティックの割り当て<a class="anchor" href="#s13" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>X-Plane の 設定 &gt; キーボード(またはジョイスティック)で「xptrailercam」を検索すると、次のコマンドを割り当てられます。</li>
 <li>toggle_window(ウィンドウ)/ play_selected / play_sequence / stop / play_countdown / record(録画開始・停止)/ photo / photo_pause / frame_step</li>
 <li>focus_near / focus_far(押している間ピント送り)/ af_once(1回AF)/ pick_focus(クリックで追尾AF)</li>
 <li>manual_toggle(手動カメラ)と移動・向き・ズームの各キー / precise(押している間1/10の細かさ)/ clean_mode(撮影モード)</li>
-</ul>
-<h2 id="s14">14. X-Plane 12 の仕組み上できないこと</h2><ul>
+</ul></div></section>
+<section id="s14" class="limits"><div class="sh"><span class="num">14</span><h2>X-Plane 12 の仕組み上できないこと<a class="anchor" href="#s14" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>色収差・レンズの歪み・本物のモーションブラー(流し撮りのぶれ): X-Plane は描いた画像をプラグインに渡さないため作れません。流し撮りの「カメラの動き」は追従カメラで再現できます。</li>
 <li>シーナリーの建物など(.obj)へのAF: 置き場所の情報がプラグインから読めません。マーカーを手で置いてください。</li>
 <li>ドアの開閉・汚れ・傷: 機体ごとに仕組みが違い、共通の操作がありません。</li>
 <li>実在スポットの一覧・複数機の自由配置・人物の配置: X-Plane に共通の仕組みがありません(撮影地の登録で代わりに)。</li>
 <li>ぼかし・色調整は X-Plane の非公開の内部設定を使っています。X-Plane の更新で効かなくなる可能性があります。</li>
-</ul>
-<h2 id="s15">15. 困ったとき</h2><ul>
+</ul></div></section>
+<section id="s15"><div class="sh"><span class="num">15</span><h2>困ったとき<a class="anchor" href="#s15" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>ウィンドウが真っ黒・空白: プラグインメニュー &gt; XPTrailerCam &gt; Window black or empty? を選びます。</li>
 <li>カメラが勝手に止まった: 視点を切り替えると安全のため停止します。もう一度再生してください。</li>
 <li>ぼかしや色が効かない: 各タブ上部に「この版では利用不可」と出ていないか確認してください。</li>
-<li>録画が始まらない: [撮影] タブの赤い文字の説明を確認。全画面専用モードならウィンドウ/ボーダーレスに。X-Plane のウィンドウが 4096×2304 より大きくないか確認。</li>
-<li>AFが変な所に合う: [ピント] タブの「形を読み込み直す」を押すか、AFポイントの位置を確認してください。</li>
-<li>ログ: X-Plane 12/Log.txt に [XPTrailerCam] で始まる行が出ます。不具合の報告にはこのファイルを添えてください。</li>
-</ul>
-<p class="foot">このページはプラグインの [使い方] タブから開けます。内容は tools/help_content.py から自動生成されています。</p></body></html>
+<li>録画が始まらない: <span class="ui">撮影</span> タブの赤い文字の説明を確認。全画面専用モードならウィンドウ/ボーダーレスに。X-Plane のウィンドウが 4096×2304 より大きくないか確認。</li>
+<li>AFが変な所に合う: <span class="ui">ピント</span> タブの「形を読み込み直す」を押すか、AFポイントの位置を確認してください。</li>
+<li>ログ: X-Plane 12/Log.txt に <span class="ui">XPTrailerCam</span> で始まる行が出ます。不具合の報告にはこのファイルを添えてください。</li>
+</ul></div></section></article></div></main><footer><div class="foot"><span class="grow">このページはプラグインの [使い方] タブから開けます。内容は tools/help_content.py から自動生成されています。<br>X-Plane は Laminar Research の商標です。XPTrailerCam は非公式のプラグインです。</span><a href="https://github.com/murakami-ann/XPTrailerCam/releases">ダウンロード</a><a href="https://github.com/murakami-ann/XPTrailerCam/blob/main/LICENSE">MIT License</a></div></footer><a class="totop" href="#main" aria-label="ページの先頭へ">&uarr;</a><script>
+(function(){
+  var v=document.querySelectorAll('.video button');
+  v.forEach(function(b){b.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';
+    f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    b.parentNode.replaceChild(f,b);});});
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if('IntersectionObserver' in window&&links.length){
+    var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');});
+      var a=map[e.target.id];if(a){a.classList.add('on');a.setAttribute('aria-current','true');}}});},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('article section').forEach(function(s){io.observe(s);});
+  }
+  var dm=document.querySelector('.toc-m');
+  if(dm){dm.addEventListener('click',function(e){if(e.target.closest('a'))dm.open=false;});}
+  var t=document.querySelector('.totop');
+  if(t){addEventListener('scroll',function(){t.classList.toggle('show',scrollY>900);},{passive:true});}
+})();
+</script></body></html>

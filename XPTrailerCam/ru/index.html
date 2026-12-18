@@ -1,82 +1,227 @@
-<!DOCTYPE html><html lang='ru'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XPTrailerCam: руководство пользователя (v0.4.1)</title><style>body{font-family:'Yu Gothic UI','Segoe UI',sans-serif;background:#161616;color:#e8e8e8;max-width:900px;margin:32px auto;padding:0 20px;line-height:1.75}
-h1{color:#ee7da0;border-bottom:2px solid #5c1c2e;padding-bottom:8px}h2{color:#ee7da0;margin-top:40px;border-left:5px solid #ee7da0;padding-left:10px}
-a{color:#f0b0c4}code{background:#2a2a2a;border-radius:4px;padding:1px 6px;color:#ffd0a0}li{margin:5px 0}
-.toc{background:#202020;border-radius:8px;padding:12px 24px}.note{background:#2a1820;border-left:4px solid #ee7da0;padding:10px 14px}
-.langs{float:right;font-size:14px;margin-top:6px}.langs a,.langs b{margin-left:12px}
-.foot{color:#888;font-size:13px;margin:48px 0 24px;border-top:1px solid #333;padding-top:12px}
-@media (max-width:600px){body{margin:16px auto;padding:0 14px}.langs{float:none;display:block;margin-bottom:8px}}
-@media print{body{background:#fff;color:#000}.langs,.toc{display:none}h1,h2{color:#000}}</style></head><body><div class="langs"><a href="../ja/">日本語</a><a href="../en/">English</a><b>Русский</b></div><h1>XPTrailerCam: руководство пользователя (v0.4.1)</h1><p>Плагин операторской работы для съёмки трейлеров в X-Plane 12: создавайте кадры (по одному движению камеры), выстраивайте их и воспроизводите и записывайте одним щелчком.</p><div class="toc"><b>Содержание</b><ol style="list-style:none;padding-left:0"><li><a href="#s0">0. ПРЕЖДЕ ЧЕМ НАЧАТЬ</a></li><li><a href="#s1">1. ПЕРВЫЙ КАДР (3 МИНУТЫ)</a></li><li><a href="#s2">2. КАДРЫ И ПУТЕВЫЕ ТОЧКИ (ТРАЕКТОРИЯ КАМЕРЫ)</a></li><li><a href="#s3">3. БЫСТРЫЕ ЗАГОТОВКИ (СЛЕЖЕНИЕ, ОБЛЁТ, ОПОРЫ)</a></li><li><a href="#s4">4. КАДРИРОВАНИЕ И ОБЪЕКТИВ</a></li><li><a href="#s5">5. ОСНОВЫ ФОКУСА</a></li><li><a href="#s6">6. АВТОФОКУС И СВОБОДНОЕ УПРАВЛЕНИЕ ФОКУСОМ</a></li><li><a href="#s7">7. 3D-МАРКЕР И ПЕРЕВОД ФОКУСА</a></li><li><a href="#s8">8. ОБРАЗ (ЦВЕТ, ФИЛЬТРЫ, ЭФФЕКТЫ ОБЪЕКТИВА)</a></li><li><a href="#s9">9. ЗАПИСЬ (MP4)</a></li><li><a href="#s10">10. СНИМКИ, ПАУЗА, ПОКАДРОВЫЙ ШАГ, ОТСЧЁТ</a></li><li><a href="#s11">11. УПРАВЛЕНИЕ САМОЛЁТОМ И ТОЧКИ СЪЁМКИ</a></li><li><a href="#s12">12. СЦЕНА (ЗАМЕДЛЕНИЕ, ВРЕМЯ, ПОГОДА, ЧИСТЫЙ РЕЖИМ)</a></li><li><a href="#s13">13. НАЗНАЧЕНИЕ КЛАВИШ И ДЖОЙСТИКА</a></li><li><a href="#s14">14. ЧЕГО НЕ ПОЗВОЛЯЕТ X-PLANE 12</a></li><li><a href="#s15">15. ЕСЛИ ЧТО-ТО НЕ ТАК</a></li></ol></div>
-<h2 id="s0">0. ПРЕЖДЕ ЧЕМ НАЧАТЬ</h2><ul>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#09090b"><title>XPTrailerCam: руководство пользователя (v0.4.1)</title><meta name="description" content="Плагин операторской работы для съёмки трейлеров в X-Plane 12: создавайте кадры (по одному движению камеры), выстраивайте их и воспроизводите и записывайте одним щелчком."><style>
+:root{
+  --bg:#09090b;--surface:#18181b;--surface-2:#27272a;--line:#27272a;--line-soft:#1f1f23;
+  --text:#f4f4f5;--text-2:#a1a1aa;--text-3:#71717a;
+  --accent:#fb7185;--accent-strong:#f43f5e;--accent-soft:rgba(244,63,94,.12);--accent-line:rgba(251,113,133,.35);
+  --amber:#fbbf24;--amber-soft:rgba(251,191,36,.08);--amber-line:rgba(251,191,36,.3);
+  --radius:8px;--radius-lg:12px;
+  --font:"Inter","Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP",system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none;transition:color .15s ease-out}
+a:hover{color:#fda4af}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 16px;border-radius:var(--radius);z-index:20}
+.skip:focus{left:16px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(9,9,11,.8);backdrop-filter:saturate(180%) blur(12px);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line-soft)}
+.top-in{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:600;letter-spacing:-.01em}
+.brand:hover{color:var(--text)}
+.mark{width:28px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--accent-strong),#be123c);position:relative;
+  box-shadow:0 4px 16px rgba(244,63,94,.25)}
+.mark::before,.mark::after{content:"";position:absolute;left:0;right:0;height:4px;background:rgba(9,9,11,.85)}
+.mark::before{top:0;border-radius:5px 5px 0 0}.mark::after{bottom:0;border-radius:0 0 5px 5px}
+.ver{font-size:12px;font-weight:500;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;
+  font-variant-numeric:tabular-nums}
+.spacer{flex:1}
+.langs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.langs a,.langs span{font-size:13px;padding:4px 10px;border-radius:6px;color:var(--text-2);white-space:nowrap}
+.langs a:hover{color:var(--text);background:var(--surface-2)}
+.langs span{color:var(--text);background:var(--surface-2);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 16px;border-radius:var(--radius);
+  transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out}
+.btn-primary{background:var(--accent-strong);color:#fff}
+.btn-primary:hover{background:#e11d48;color:#fff}
+.btn-ghost{color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--surface);color:var(--text);border-color:var(--surface-2)}
+.top .btn{padding:6px 12px;font-size:13px}
+
+/* hero */
+.hero{max-width:1200px;margin:0 auto;padding:64px 24px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:44px;line-height:1.15;letter-spacing:-.025em;font-weight:700;margin:0 0 16px}
+.hero h1 .dim{color:var(--text-2);font-weight:600}
+.lead{font-size:18px;color:var(--text-2);margin:0 0 32px;max-width:36em}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.video{position:relative;aspect-ratio:16/9;border-radius:var(--radius-lg);overflow:hidden;background:#000;border:1px solid var(--line);
+  box-shadow:0 24px 64px -16px rgba(244,63,94,.18),0 8px 24px rgba(0,0,0,.4)}
+.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.video img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease-out,opacity .2s ease-out;opacity:.92}
+.video button:hover img{transform:scale(1.02);opacity:1}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:999px;background:rgba(244,63,94,.92);
+  display:grid;place-items:center;box-shadow:0 8px 32px rgba(244,63,94,.45);transition:transform .2s ease-out}
+.video button:hover .play{transform:scale(1.08)}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{font-size:13px;color:var(--text-3);margin-top:12px}
+.cap a{color:var(--text-2)}.cap a:hover{color:var(--text)}
+
+/* layout */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 96px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px}
+.toc{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding-bottom:16px}
+.toc-title{font-size:12px;font-weight:600;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px 12px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:flex;gap:10px;padding:6px 12px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:1.45;color:var(--text-2)}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--text);border-left-color:var(--accent)}
+.toc .n{color:var(--text-3);font-variant-numeric:tabular-nums;min-width:1.5em}
+.toc a.on .n{color:var(--accent)}
+.toc-m{display:none}
+article{max-width:720px;min-width:0}
+
+/* sections */
+section{padding:48px 0 8px;border-top:1px solid var(--line-soft)}
+section:first-child{border-top:0;padding-top:8px}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.num{flex:none;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);
+  border-radius:var(--radius);padding:2px 10px;font-variant-numeric:tabular-nums}
+h2{font-size:26px;line-height:1.35;letter-spacing:-.015em;font-weight:650;margin:0}
+h2 a.anchor{color:var(--text-3);opacity:0;margin-left:8px;font-weight:400;transition:opacity .15s ease-out}
+.sh:hover a.anchor,a.anchor:focus-visible{opacity:1}
+article p{margin:0 0 16px;color:var(--text)}
+ul.dots{list-style:none;margin:0 0 24px;padding:0}
+ul.dots li{position:relative;padding-left:22px;margin:10px 0;color:#d4d4d8}
+ul.dots li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:999px;background:var(--accent);opacity:.8}
+ol.steps{list-style:none;counter-reset:st;margin:0 0 24px;padding:0}
+ol.steps li{counter-increment:st;position:relative;padding:0 0 20px 48px;color:#e4e4e7}
+ol.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;
+  font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);font-variant-numeric:tabular-nums}
+ol.steps li::after{content:"";position:absolute;left:14px;top:32px;bottom:4px;width:1px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+.ui{display:inline-block;font-size:.88em;line-height:1.5;font-weight:500;color:var(--text);background:var(--surface);border:1px solid var(--line);
+  border-bottom-width:2px;border-radius:6px;padding:0 7px;margin:0 2px;white-space:nowrap}
+code{font-family:var(--mono);font-size:.86em;color:#fecdd3;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.18);
+  border-radius:6px;padding:1px 6px;word-break:break-all}
+section.intro .body{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px 28px 8px}
+section.limits .body{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:var(--radius-lg);padding:24px 28px 8px}
+section.limits ul.dots li::before{background:var(--amber)}
+.totop{position:fixed;right:24px;bottom:24px;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);color:var(--text-2);opacity:0;pointer-events:none;transition:opacity .2s ease-out}
+.totop.show{opacity:1;pointer-events:auto}.totop:hover{color:var(--text)}
+
+/* footer */
+footer{border-top:1px solid var(--line-soft)}
+.foot{max-width:1200px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--text-3)}
+.foot a{color:var(--text-2)}.foot a:hover{color:var(--text)}
+.foot .grow{flex:1;min-width:240px}
+
+/* language picker (index) */
+.pick{max-width:960px;margin:0 auto;padding:72px 24px 48px;text-align:center}
+.pick h1{font-size:48px;letter-spacing:-.03em;line-height:1.1;margin:0 0 16px}
+.pick .lead{margin:0 auto 40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 56px;text-align:left}
+.card{display:block;padding:24px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--line);color:var(--text);
+  transition:border-color .15s ease-out,transform .2s ease-out,background-color .15s ease-out}
+.card:hover{border-color:var(--accent-line);background:#1c1c20;color:var(--text);transform:translateY(-2px)}
+.card b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
+.card span{font-size:14px;color:var(--text-2)}
+.card i{float:right;font-style:normal;color:var(--accent)}
+.pick .video{max-width:720px;margin:0 auto}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding:40px 20px 32px;gap:32px}
+  .hero h1{font-size:34px}
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 20px 64px}
+  .toc{display:none}
+  .toc-m{display:block;margin:0 0 32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg)}
+  .toc-m summary{cursor:pointer;padding:14px 20px;font-weight:600;list-style:none}
+  .toc-m summary::-webkit-details-marker{display:none}
+  .toc-m summary::after{content:"+";float:right;color:var(--text-3)}
+  .toc-m[open] summary::after{content:"\2212"}
+  .toc-m ol{list-style:none;margin:0;padding:0 8px 12px}
+  .toc-m a{display:flex;gap:10px;padding:8px 12px;border-radius:6px;color:var(--text-2);font-size:15px}
+  .toc-m a:hover{background:var(--surface-2);color:var(--text)}
+  .toc-m .n{color:var(--text-3);min-width:1.5em;font-variant-numeric:tabular-nums}
+  .top .btn{display:none}
+  .cards{grid-template-columns:1fr}
+  .pick h1{font-size:36px}
+}
+@media (max-width:520px){.top-in{padding:0 16px;gap:10px}.ver{display:none}.langs{padding:3px;gap:2px}.langs a,.langs span{font-size:12px;padding:3px 7px}.brand{font-size:15px;gap:8px}h2{font-size:22px}section.intro .body,section.limits .body{padding:20px 18px 4px}}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--line:#d4d4d8;--line-soft:#e4e4e7;--text:#18181b;--text-2:#52525b;--text-3:#71717a;--accent:#be123c}
+  .top,.toc,.toc-m,.video,.cap,.totop,.actions{display:none!important}
+  .hero{display:block;padding:0 0 24px}.wrap{display:block;padding:0}section{break-inside:avoid-page}
+  ul.dots li,ol.steps li{color:#18181b}code{color:#9f1239;background:none}
+}
+</style></head><body><a class="skip" href="#main">К содержанию</a><header class="top"><div class="top-in"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>XPTrailerCam</a><span class="ver">v0.4.1</span><span class="spacer"></span><nav class="langs" aria-label="Language"><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../en/" hreflang="en" lang="en">English</a><span aria-current="page">Русский</span></nav><a class="btn btn-ghost" href="https://github.com/murakami-ann/XPTrailerCam/releases">Скачать</a></div></header><main id="main"><div class="hero"><div><span class="eyebrow">Руководство · v0.4.1</span><h1>XPTrailerCam<br><span class="dim">Руководство</span></h1><p class="lead">Плагин операторской работы для съёмки трейлеров в X-Plane 12: создавайте кадры (по одному движению камеры), выстраивайте их и воспроизводите и записывайте одним щелчком.</p><div class="actions"><a class="btn btn-primary" href="#s1">Первый кадр &rarr;</a><a class="btn btn-ghost" href="https://github.com/murakami-ann/XPTrailerCam/releases">Скачать</a></div></div><figure style="margin:0"><div class="video"><button type="button" data-id="1rUJzZ-Tei4" aria-label="Воспроизвести пример: MizuNum A330 Trailer"><img src="https://i.ytimg.com/vi/1rUJzZ-Tei4/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true"></span></button></div><figcaption class="cap">Пример, снятый с XPTrailerCam — <a href="https://www.youtube.com/watch?v=1rUJzZ-Tei4">MizuNum A330 Trailer</a> · автор <a href="https://www.youtube.com/@MizNum">MizuNum</a></figcaption></figure></div><div class="wrap"><nav class="toc" aria-label="Содержание"><p class="toc-title">Содержание</p><ol><li><a href="#s0"><span class="n">0</span><span>Прежде чем начать</span></a></li><li><a href="#s1"><span class="n">1</span><span>Первый кадр (3 минуты)</span></a></li><li><a href="#s2"><span class="n">2</span><span>Кадры и путевые точки (траектория камеры)</span></a></li><li><a href="#s3"><span class="n">3</span><span>Быстрые заготовки (слежение, облёт, опоры)</span></a></li><li><a href="#s4"><span class="n">4</span><span>Кадрирование и объектив</span></a></li><li><a href="#s5"><span class="n">5</span><span>Основы фокуса</span></a></li><li><a href="#s6"><span class="n">6</span><span>Автофокус и свободное управление фокусом</span></a></li><li><a href="#s7"><span class="n">7</span><span>3D-маркер и перевод фокуса</span></a></li><li><a href="#s8"><span class="n">8</span><span>Образ (цвет, фильтры, эффекты объектива)</span></a></li><li><a href="#s9"><span class="n">9</span><span>Запись (MP4)</span></a></li><li><a href="#s10"><span class="n">10</span><span>Снимки, пауза, покадровый шаг, отсчёт</span></a></li><li><a href="#s11"><span class="n">11</span><span>Управление самолётом и точки съёмки</span></a></li><li><a href="#s12"><span class="n">12</span><span>Сцена (замедление, время, погода, чистый режим)</span></a></li><li><a href="#s13"><span class="n">13</span><span>Назначение клавиш и джойстика</span></a></li><li><a href="#s14"><span class="n">14</span><span>Чего не позволяет X-Plane 12</span></a></li><li><a href="#s15"><span class="n">15</span><span>Если что-то не так</span></a></li></ol></nav><article><details class="toc-m"><summary>Содержание</summary><ol><li><a href="#s0"><span class="n">0</span><span>Прежде чем начать</span></a></li><li><a href="#s1"><span class="n">1</span><span>Первый кадр (3 минуты)</span></a></li><li><a href="#s2"><span class="n">2</span><span>Кадры и путевые точки (траектория камеры)</span></a></li><li><a href="#s3"><span class="n">3</span><span>Быстрые заготовки (слежение, облёт, опоры)</span></a></li><li><a href="#s4"><span class="n">4</span><span>Кадрирование и объектив</span></a></li><li><a href="#s5"><span class="n">5</span><span>Основы фокуса</span></a></li><li><a href="#s6"><span class="n">6</span><span>Автофокус и свободное управление фокусом</span></a></li><li><a href="#s7"><span class="n">7</span><span>3D-маркер и перевод фокуса</span></a></li><li><a href="#s8"><span class="n">8</span><span>Образ (цвет, фильтры, эффекты объектива)</span></a></li><li><a href="#s9"><span class="n">9</span><span>Запись (MP4)</span></a></li><li><a href="#s10"><span class="n">10</span><span>Снимки, пауза, покадровый шаг, отсчёт</span></a></li><li><a href="#s11"><span class="n">11</span><span>Управление самолётом и точки съёмки</span></a></li><li><a href="#s12"><span class="n">12</span><span>Сцена (замедление, время, погода, чистый режим)</span></a></li><li><a href="#s13"><span class="n">13</span><span>Назначение клавиш и джойстика</span></a></li><li><a href="#s14"><span class="n">14</span><span>Чего не позволяет X-Plane 12</span></a></li><li><a href="#s15"><span class="n">15</span><span>Если что-то не так</span></a></li></ol></details><section id="s0" class="intro"><div class="sh"><span class="num">0</span><h2>Прежде чем начать<a class="anchor" href="#s0" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>Откройте окно через меню X-Plane: Plugins &gt; XPTrailerCam &gt; Show / hide window.</li>
 <li>Наведите курсор на любую кнопку или значение: полоса внизу окна объяснит, что она делает.</li>
 <li>В поля значений с тонким подчёркиванием можно вводить текст: двойной щелчок, ввод, Enter — подтвердить, Esc — отмена, стрелки вверх/вниз — шаг (Shift = x10).</li>
-<li>Удерживайте кнопку - / + для повтора. Удерживайте Shift (или клавишу xptrailercam/precise) для шагов 1/10.</li>
-<li>Кнопки «Воспр. кадр», «Воспр. все», «Стоп» и «Запись» вверху работают на любой вкладке.</li>
-<li>Язык переключается флагами на вкладке «Настройки».</li>
+<li>Удерживайте кнопку - / + для повтора. Удерживайте Shift (или клавишу <code>xptrailercam/precise</code>) для шагов 1/10.</li>
+<li>Кнопки <span class="ui">Воспр. кадр</span>, <span class="ui">Воспр. все</span>, <span class="ui">Стоп</span> и <span class="ui">Запись</span> вверху работают на любой вкладке.</li>
+<li>Язык переключается флагами на вкладке <span class="ui">Настройки</span>.</li>
 <li>Всё сохраняется автоматически. Кадры сохраняются для каждого самолёта отдельно.</li>
-</ul>
-<h2 id="s1">1. ПЕРВЫЙ КАДР (3 МИНУТЫ)</h2><ol>
-<li>На вкладке «Кадры» в разделе «Добавить из шаблона» нажмите медленный облёт. В списке появится новый кадр.</li>
-<li>Нажмите «Воспр. кадр» вверху: камера движется сама. «Стоп» завершает.</li>
-<li>Чтобы сделать свой: настройте первую картинку обычным управлением видом X-Plane и нажмите «Сохр. начало» на вкладке «Кадрирование».</li>
-<li>Перейдите к последней картинке и нажмите «Сохр. конец». Воспроизведите снова: камера плавно идёт от начала к концу.</li>
-<li>Когда кадров несколько, нажмите «Воспр. все»: отмеченные кадры идут один за другим.</li>
-<li>Чтобы сразу получить видео, включите «Записывать автоматически при воспроизведении кадров» на вкладке «Съёмка» и воспроизведите снова.</li>
-</ol>
-<h2 id="s2">2. КАДРЫ И ПУТЕВЫЕ ТОЧКИ (ТРАЕКТОРИЯ КАМЕРЫ)</h2><ul>
+</ul></div></section>
+<section id="s1"><div class="sh"><span class="num">1</span><h2>Первый кадр (3 минуты)<a class="anchor" href="#s1" aria-label="#">#</a></h2></div><div class="body"><ol class="steps">
+<li>На вкладке <span class="ui">Кадры</span> в разделе <span class="ui">Добавить из шаблона</span> нажмите медленный облёт. В списке появится новый кадр.</li>
+<li>Нажмите <span class="ui">Воспр. кадр</span> вверху: камера движется сама. <span class="ui">Стоп</span> завершает.</li>
+<li>Чтобы сделать свой: настройте первую картинку обычным управлением видом X-Plane и нажмите <span class="ui">Сохр. начало</span> на вкладке <span class="ui">Кадрирование</span>.</li>
+<li>Перейдите к последней картинке и нажмите <span class="ui">Сохр. конец</span>. Воспроизведите снова: камера плавно идёт от начала к концу.</li>
+<li>Когда кадров несколько, нажмите <span class="ui">Воспр. все</span>: отмеченные кадры идут один за другим.</li>
+<li>Чтобы сразу получить видео, включите «Записывать автоматически при воспроизведении кадров» на вкладке <span class="ui">Съёмка</span> и воспроизведите снова.</li>
+</ol></div></section>
+<section id="s2"><div class="sh"><span class="num">2</span><h2>Кадры и путевые точки (траектория камеры)<a class="anchor" href="#s2" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>Кадр — одно движение камеры: начало, конец и до 32 путевых точек между ними.</li>
 </ul>
-<ol>
+<ol class="steps">
 <li>Выберите кадр и сохраните его начало и конец.</li>
-<li>Переведите вид туда, где должна пройти камера, и нажмите «+ Добавить перед концом». Чтобы вставить точку между другими, нажмите [+] в строке перед ней: вид вставится сразу после этой строки. «+ Вставить сюда» в строке «Начало» ставит точку первой.</li>
+<li>Переведите вид туда, где должна пройти камера, и нажмите <span class="ui">+ Добавить перед концом</span>. Чтобы вставить точку между другими, нажмите <span class="ui">+</span> в строке перед ней: вид вставится сразу после этой строки. <span class="ui">+ Вставить сюда</span> в строке <span class="ui">Начало</span> ставит точку первой.</li>
 <li>Кнопки строки: Перейти (посмотреть на точку) / Заменить (текущим видом) / Вверх / Вниз (порядок) / Копия (короткая остановка в этом месте) / Удал.</li>
-<li>Поле «Время»: когда камера проходит точку, в % кадра. «авто» держит равную скорость по пути. Двойной щелчок и число фиксируют время; 0 возвращает «авто».</li>
+<li>Поле <span class="ui">Время</span>: когда камера проходит точку, в % кадра. <span class="ui">авто</span> держит равную скорость по пути. Двойной щелчок и число фиксируют время; 0 возвращает <span class="ui">авто</span>.</li>
 <li>Форма пути: Плавная (естественные широкие кривые, рекомендуется) / Тугая (прижимается к точкам, для пролёта сквозь проёмы) / Прямая (как рельс).</li>
 <li>Сглаживание: Линейно / Вход / Выход / Вход-выход / Мягко (самое мягкое, рекомендуется).</li>
 </ol>
-<ul>
+<ul class="dots">
 <li>Привязка камеры: каждый кадр может двигаться с самолётом (как X-Camera), стоять на месте в сценарии или находиться в кабине. При переключении сохранённые точки остаются на месте.</li>
 <li>Долли-зум сохраняет размер объекта, а фон растягивается: включается в настройках кадра.</li>
-</ul>
-<h2 id="s3">3. БЫСТРЫЕ ЗАГОТОВКИ (СЛЕЖЕНИЕ, ОБЛЁТ, ОПОРЫ)</h2><ul>
-<li>«Камеры слежения» на вкладке «Кадры» создают кадр из текущего вида: сначала настройте картинку.</li>
+</ul></div></section>
+<section id="s3"><div class="sh"><span class="num">3</span><h2>Быстрые заготовки (слежение, облёт, опоры)<a class="anchor" href="#s3" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li><span class="ui">Камеры слежения</span> на вкладке <span class="ui">Кадры</span> создают кадр из текущего вида: сначала настройте картинку.</li>
 <li>Сопровождение летит вместе с самолётом. Слежение с земли стоит на месте и поворачивается. Пролёт ждёт впереди на траектории.</li>
 <li>Облёт (по часовой / против часовой) кружит вокруг самолёта на текущем расстоянии и высоте (8 точек); скорость задаётся длительностью.</li>
 <li>Опора камеры: Штатив / Подвес / С рук / Дрон / Кран / Рельсы задают тряску, сглаживание и форму пути, как у настоящего оборудования.</li>
-<li>«Экспорт траектории камеры» записывает движение с частотой 30 fps в CSV и .chan (Nuke, импорт .chan в Blender, Fusion / DaVinci Resolve). Метры от первого кадра; X — восток, Y — вверх, Z — юг.</li>
-</ul>
-<h2 id="s4">4. КАДРИРОВАНИЕ И ОБЪЕКТИВ</h2><ul>
-<li>Вкладка «Кадрирование»: двигайте камеру (вправо / вверх / вперёд) и поворачивайте (курс / тангаж / крен) числами; выберите шаг. Во внешних видах первый щелчок удерживает вид («Стоп» отпускает).</li>
+<li><span class="ui">Экспорт траектории камеры</span> записывает движение с частотой 30 fps в CSV и .chan (Nuke, импорт .chan в Blender, Fusion / DaVinci Resolve). Метры от первого кадра; X — восток, Y — вверх, Z — юг.</li>
+</ul></div></section>
+<section id="s4"><div class="sh"><span class="num">4</span><h2>Кадрирование и объектив<a class="anchor" href="#s4" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>Вкладка <span class="ui">Кадрирование</span>: двигайте камеру (вправо / вверх / вперёд) и поворачивайте (курс / тангаж / крен) числами; выберите шаг. Во внешних видах первый щелчок удерживает вид (<span class="ui">Стоп</span> отпускает).</li>
 <li>Ручная камера: свободная камера, управляемая клавишами или геймпадом; двигаться можно и во время зума. Клавиши вида X-Plane тоже работают.</li>
-<li>Вкладка «Камера» &gt; Объектив: кнопки фокусного расстояния плавно меняют зум; двойной щелчок по значению — ввод. Широкий (16-24 мм) — драма, нормальный (35-50 мм) — естественно, длинный (85 мм+) — сжатый фон и легче размытие.</li>
+<li>Вкладка <span class="ui">Камера</span> &gt; Объектив: кнопки фокусного расстояния плавно меняют зум; двойной щелчок по значению — ввод. Широкий (16-24 мм) — драма, нормальный (35-50 мм) — естественно, длинный (85 мм+) — сжатый фон и легче размытие.</li>
 <li>Соотношение сторон: 2.39:1 (кино), 2.00, 1.85, 16:9, 4:3, 1:1, 9:16 (вертикально). Полосы видны в записи и на снимках.</li>
 <li>Направляющие: правило третей, метка центра, безопасная зона. Могут скрываться при воспроизведении.</li>
 <li>Экспозиция: авто (+ поправка) или вручную (ISO, выдержка, диафрагма). Выдержка меняет только яркость (в X-Plane нет смаза движения).</li>
-</ul>
-<h2 id="s5">5. ОСНОВЫ ФОКУСА</h2><ol>
-<li>На вкладке «Фокус» включите «Использовать глубину резкости».</li>
+</ul></div></section>
+<section id="s5"><div class="sh"><span class="num">5</span><h2>Основы фокуса<a class="anchor" href="#s5" aria-label="#">#</a></h2></div><div class="body"><ol class="steps">
+<li>На вкладке <span class="ui">Фокус</span> включите <span class="ui">Использовать глубину резкости</span>.</li>
 <li>Выберите диафрагму: маленькое число (F1.4-2.8) — сильное размытие фона. Длинный объектив и близкий объект размывают сильнее.</li>
 <li>Выберите, на чём фокус: Самолёт (всегда его центр) / Кабина (точка глаз пилота) / Точка взгляда (куда смотрит кадр) / Маркер / Дистанция / Непрерывный AF / Следящий AF.</li>
 <li>Оранжевая рамка и расстояние показывают точку фокуса (в записи и на снимках скрыты).</li>
-<li>«Следование фокуса» задаёт, как быстро фокус догоняет цель: больше — медленнее, как у фокус-пуллера.</li>
-</ol>
-<h2 id="s6">6. АВТОФОКУС И СВОБОДНОЕ УПРАВЛЕНИЕ ФОКУСОМ</h2><ul>
+<li><span class="ui">Следование фокуса</span> задаёт, как быстро фокус догоняет цель: больше — медленнее, как у фокус-пуллера.</li>
+</ol></div></section>
+<section id="s6"><div class="sh"><span class="num">6</span><h2>Автофокус и свободное управление фокусом<a class="anchor" href="#s6" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>Непрерывный AF всё время держит в фокусе то, что в точке AF: реальную форму вашего самолёта, другие самолёты или землю.</li>
 <li>Однократный AF один раз фокусируется на том, что в точке AF, и запоминает это место маркером.</li>
-<li>Следящий AF: нажмите «Щёлкнуть для слежения», затем щёлкните объект на экране. Часть вашего самолёта (например, левый двигатель), другой самолёт или точка на земле остаются в фокусе, пока всё движется. Правый щелчок — отмена.</li>
-<li>Ручной (MF): дистанцию задаёте вы. Удерживайте Ближе / Дальше; назначьте xptrailercam/focus_near и focus_far на клавиши или кнопки джойстика, чтобы использовать их как кольцо фокуса.</li>
-<li>Точка AF: обычно в центре. «Щёлкнуть на экране» ставит её на объект у края; точная подстройка — числами.</li>
+<li>Следящий AF: нажмите <span class="ui">Щёлкнуть для слежения</span>, затем щёлкните объект на экране. Часть вашего самолёта (например, левый двигатель), другой самолёт или точка на земле остаются в фокусе, пока всё движется. Правый щелчок — отмена.</li>
+<li>Ручной (MF): дистанцию задаёте вы. Удерживайте Ближе / Дальше; назначьте <code>xptrailercam/focus_near</code> и focus_far на клавиши или кнопки джойстика, чтобы использовать их как кольцо фокуса.</li>
+<li>Точка AF: обычно в центре. <span class="ui">Щёлкнуть на экране</span> ставит её на объект у края; точная подстройка — числами.</li>
 <li>Подстройка фокуса: добавляется к дистанции во всех режимах (например, +1,5 м, чтобы перейти с носа на лобовое стекло).</li>
 <li>Что видит AF: ваш самолёт по .obj-файлам из его .acf (панели, кресла, штурвалы, фюзеляж, крылья), поэтому приборы в кабине работают; другие самолёты — как сферы; рельеф. Объекты сценария, например здания аэропорта, не видны (плагины не знают, где они стоят): ставьте маркер вручную.</li>
-</ul>
-<h2 id="s7">7. 3D-МАРКЕР И ПЕРЕВОД ФОКУСА</h2><ul>
-<li>«Фокус на центр (AF)» ставит маркер на то, что в точке AF, и фокусируется туда.</li>
-<li>«Маркер на дистанции фокуса» ставит его на текущей дистанции фокуса и фокусируется туда.</li>
+</ul></div></section>
+<section id="s7"><div class="sh"><span class="num">7</span><h2>3D-маркер и перевод фокуса<a class="anchor" href="#s7" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li><span class="ui">Фокус на центр (AF)</span> ставит маркер на то, что в точке AF, и фокусируется туда.</li>
+<li><span class="ui">Маркер на дистанции фокуса</span> ставит его на текущей дистанции фокуса и фокусируется туда.</li>
 <li>Маркер может ехать на самолёте (законцовка крыла, двигатель) или стоять на земле (знаки, здания).</li>
 <li>Сдвигайте его числами или кнопками Ближе / Дальше; двойной щелчок — ввод.</li>
-<li>Перевод фокуса: в разделе «Фокус по кадрам» задайте кадру разные цели начала и конца; фокус переходит между 25 % и 75 % кадра (например, приборы -&gt; ВПП снаружи).</li>
-</ul>
-<h2 id="s8">8. ОБРАЗ (ЦВЕТ, ФИЛЬТРЫ, ЭФФЕКТЫ ОБЪЕКТИВА)</h2><ul>
+<li>Перевод фокуса: в разделе <span class="ui">Фокус по кадрам</span> задайте кадру разные цели начала и конца; фокус переходит между 25 % и 75 % кадра (например, приборы -&gt; ВПП снаружи).</li>
+</ul></div></section>
+<section id="s8"><div class="sh"><span class="num">8</span><h2>Образ (цвет, фильтры, эффекты объектива)<a class="anchor" href="#s8" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>Баланс белого работает как в камере: больше — теплее, меньше — холоднее, 6500 K — без изменений. Есть кнопки пресетов.</li>
 <li>Оттенок: от зелёного (-) до пурпурного (+).</li>
 <li>Яркость в ступенях (+1 = вдвое ярче), применяется последней.</li>
@@ -84,56 +229,76 @@ a{color:#f0b0c4}code{background:#2a2a2a;border-radius:4px;padding:1px 6px;color:
 <li>Фильтры: Ч/б, Сепия, Яркий, Холодный, Тёплый, Кино, Выцветшая плёнка, Жёсткий ч/б, Сумерки, Ночная синева, с регулятором силы; сочетаются с настройками.</li>
 <li>Виньетка и плёночное зерно рисуются плагином поверх картинки и видны в записи и на снимках.</li>
 <li>Свечение: ореол вокруг ярких огней (экспериментально).</li>
-<li>«Сбросить все настройки образа» возвращает цвета X-Plane; отключение плагина тоже их возвращает.</li>
-</ul>
-<h2 id="s9">9. ЗАПИСЬ (MP4)</h2><ol>
-<li>На вкладке «Съёмка» выберите частоту кадров (30 / 60 fps), звук (Выкл / Только X-Plane / Всё) и качество (Стандарт / Высокое / Максимум).</li>
-<li>Вручную: «● Запись» вверху или «● Начать запись» на вкладке «Съёмка»; нажмите ещё раз, чтобы остановить и сохранить.</li>
-<li>С кадрами: включите «Записывать автоматически при воспроизведении кадров». Запись начинается в момент нажатия «Воспр.» и останавливается по окончании. «Воспр. все» даёт одно видео всей последовательности.</li>
-<li>Файлы сохраняются в X-Plane 12/Output/XPTrailerCam с датой и временем в имени («Открыть папку»).</li>
+<li><span class="ui">Сбросить все настройки образа</span> возвращает цвета X-Plane; отключение плагина тоже их возвращает.</li>
+</ul></div></section>
+<section id="s9"><div class="sh"><span class="num">9</span><h2>Запись (MP4)<a class="anchor" href="#s9" aria-label="#">#</a></h2></div><div class="body"><ol class="steps">
+<li>На вкладке <span class="ui">Съёмка</span> выберите частоту кадров (30 / 60 fps), звук (Выкл / Только X-Plane / Всё) и качество (Стандарт / Высокое / Максимум).</li>
+<li>Вручную: <span class="ui">● Запись</span> вверху или <span class="ui">● Начать запись</span> на вкладке <span class="ui">Съёмка</span>; нажмите ещё раз, чтобы остановить и сохранить.</li>
+<li>С кадрами: включите «Записывать автоматически при воспроизведении кадров». Запись начинается в момент нажатия <span class="ui">Воспр.</span> и останавливается по окончании. <span class="ui">Воспр. все</span> даёт одно видео всей последовательности.</li>
+<li>Файлы сохраняются в X-Plane 12/Output/XPTrailerCam с датой и временем в имени (<span class="ui">Открыть папку</span>).</li>
 </ol>
-<ul>
-<li>Держите включённым «Скрывать это окно во время записи», чтобы окно не попало в кадр; направляющие и метки фокуса тоже скрываются.</li>
-<li>Как это работает: дублирование рабочего стола Windows захватывает окно X-Plane, а H.264-кодер видеокарты сохраняет его (X-Plane не отдаёт плагинам кадры Vulkan). Звук захватывается через петлевую запись Windows (WASAPI) и пишется как AAC в тот же MP4; «Только X-Plane» записывает только процесс X-Plane (Windows 10 2004+, иначе всё); паузы заполняются тишиной по часам, поэтому звук не расходится с видом. Всё, что перекрывает окно, попадает в запись. Эксклюзивный полноэкранный режим может мешать: используйте оконный или без рамки. До 4096 x 2304.</li>
-</ul>
-<h2 id="s10">10. СНИМКИ, ПАУЗА, ПОКАДРОВЫЙ ШАГ, ОТСЧЁТ</h2><ul>
-<li>«Сделать снимок» на мгновение скрывает окно и направляющие и сохраняет скриншот X-Plane (X-Plane 12/Output/screenshots).</li>
+<ul class="dots">
+<li>Держите включённым <span class="ui">Скрывать это окно во время записи</span>, чтобы окно не попало в кадр; направляющие и метки фокуса тоже скрываются.</li>
+<li>Как это работает: дублирование рабочего стола Windows захватывает окно X-Plane, а H.264-кодер видеокарты сохраняет его (X-Plane не отдаёт плагинам кадры Vulkan). Звук захватывается через петлевую запись Windows (WASAPI) и пишется как AAC в тот же MP4; <span class="ui">Только X-Plane</span> записывает только процесс X-Plane (Windows 10 2004+, иначе всё); паузы заполняются тишиной по часам, поэтому звук не расходится с видом. Всё, что перекрывает окно, попадает в запись. Эксклюзивный полноэкранный режим может мешать: используйте оконный или без рамки. До 4096 x 2304.</li>
+</ul></div></section>
+<section id="s10"><div class="sh"><span class="num">10</span><h2>Снимки, пауза, покадровый шаг, отсчёт<a class="anchor" href="#s10" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li><span class="ui">Сделать снимок</span> на мгновение скрывает окно и направляющие и сохраняет скриншот X-Plane (X-Plane 12/Output/screenshots).</li>
 <li>Пауза останавливает симулятор, чтобы спокойно выстроить кадр; камера при этом двигается.</li>
 <li>Шаг: один кадр на паузе; короткое медленное воспроизведение в повторе. Шаг назад — только в повторе.</li>
 <li>Обратный отсчёт: с 3 / 5 / 10 с кнопки воспроизведения сначала показывают отсчёт в центре экрана.</li>
-<li>Курсор мыши (вкладка «Съёмка»): Всегда (по умолчанию, рекомендуется) / Скрывать при съёмке (воспроизведение, запись, отсчёт, чистый режим) / Всегда скрывать. В собственные записи и фото плагина курсор не попадает, поэтому скрывать его нужно только при записи экрана другими программами, например OBS. Над этим окном он виден всегда.</li>
-</ul>
-<h2 id="s11">11. УПРАВЛЕНИЕ САМОЛЁТОМ И ТОЧКИ СЪЁМКИ</h2><ul>
+<li>Курсор мыши (вкладка <span class="ui">Съёмка</span>): Всегда (по умолчанию, рекомендуется) / Скрывать при съёмке (воспроизведение, запись, отсчёт, чистый режим) / Всегда скрывать. В собственные записи и фото плагина курсор не попадает, поэтому скрывать его нужно только при записи экрана другими программами, например OBS. Над этим окном он виден всегда.</li>
+</ul></div></section>
+<section id="s11"><div class="sh"><span class="num">11</span><h2>Управление самолётом и точки съёмки<a class="anchor" href="#s11" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>Огни: посадочные, рулёжные, навигационные, маяк и стробы переключаются каждым щелчком.</li>
 <li>Шасси, закрылки и воздушный тормоз — кнопками.</li>
 <li>Рули и носовое колесо: удерживайте руль высоты, элероны и руль направления (носовое колесо на земле) под углом. На паузе они не двигаются: ненадолго продолжите, затем снова пауза. Отпустите перед полётом.</li>
-<li>Точки съёмки: сохраните место, где стоит самолёт, и потом вернитесь кнопкой «Перейти» (как перемещение в X-Plane, двигатели работают).</li>
-</ul>
-<h2 id="s12">12. СЦЕНА (ЗАМЕДЛЕНИЕ, ВРЕМЯ, ПОГОДА, ЧИСТЫЙ РЕЖИМ)</h2><ul>
-<li>Замедление: включите повтор пролетевшей сцены (Начать повтор -&gt; Перемотать -&gt; Медленно) и одновременно воспроизведите кадр. «Скорость камеры» замедляет камеру до 25 % / 50 %.</li>
+<li>Точки съёмки: сохраните место, где стоит самолёт, и потом вернитесь кнопкой <span class="ui">Перейти</span> (как перемещение в X-Plane, двигатели работают).</li>
+</ul></div></section>
+<section id="s12"><div class="sh"><span class="num">12</span><h2>Сцена (замедление, время, погода, чистый режим)<a class="anchor" href="#s12" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>Замедление: включите повтор пролетевшей сцены (Начать повтор -&gt; Перемотать -&gt; Медленно) и одновременно воспроизведите кадр. <span class="ui">Скорость камеры</span> замедляет камеру до 25 % / 50 %.</li>
 <li>Время: кнопки от рассвета до ночи и шаги +/- 1 / 15 минут.</li>
 <li>Погода: переключает пресет погоды X-Plane; облакам нужно время.</li>
-<li>Чистый режим скрывает это окно, направляющие, метки фокуса и штурвал; вернуться — клавишей xptrailercam/clean_mode или Plugins &gt; XPTrailerCam &gt; Clean mode.</li>
-</ul>
-<h2 id="s13">13. НАЗНАЧЕНИЕ КЛАВИШ И ДЖОЙСТИКА</h2><ul>
-<li>В X-Plane Settings &gt; Keyboard (или Joystick) найдите «xptrailercam», чтобы назначить:</li>
+<li>Чистый режим скрывает это окно, направляющие, метки фокуса и штурвал; вернуться — клавишей <code>xptrailercam/clean_mode</code> или Plugins &gt; XPTrailerCam &gt; Clean mode.</li>
+</ul></div></section>
+<section id="s13"><div class="sh"><span class="num">13</span><h2>Назначение клавиш и джойстика<a class="anchor" href="#s13" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>В X-Plane Settings &gt; Keyboard (или Joystick) найдите <span class="ui">xptrailercam</span>, чтобы назначить:</li>
 <li>toggle_window / play_selected / play_sequence / stop / play_countdown / record / photo / photo_pause / frame_step</li>
 <li>focus_near / focus_far (удерживать для перевода фокуса) / af_once / pick_focus</li>
 <li>manual_toggle и клавиши move / look / zoom / precise (удерживать для шагов 1/10) / clean_mode</li>
-</ul>
-<h2 id="s14">14. ЧЕГО НЕ ПОЗВОЛЯЕТ X-PLANE 12</h2><ul>
+</ul></div></section>
+<section id="s14" class="limits"><div class="sh"><span class="num">14</span><h2>Чего не позволяет X-Plane 12<a class="anchor" href="#s14" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>Хроматическая аберрация, дисторсия и настоящий смаз движения: X-Plane не отдаёт плагинам готовое изображение. Проводку можно сделать камерами слежения.</li>
 <li>AF по зданиям сценария (.obj): плагины не могут узнать, где они стоят; ставьте маркер вручную.</li>
 <li>Двери, грязь и повреждения: у каждого самолёта это устроено по-своему.</li>
 <li>Список реальных мест, расстановка нескольких самолётов или людей: в X-Plane нет общего механизма (используйте точки съёмки).</li>
 <li>Размытие и цвет используют внутренние (недокументированные) настройки X-Plane и могут перестать работать после обновления X-Plane.</li>
-</ul>
-<h2 id="s15">15. ЕСЛИ ЧТО-ТО НЕ ТАК</h2><ul>
-<li>Окно чёрное или пустое: Plugins &gt; XPTrailerCam &gt; «Window black or empty?».</li>
+</ul></div></section>
+<section id="s15"><div class="sh"><span class="num">15</span><h2>Если что-то не так<a class="anchor" href="#s15" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>Окно чёрное или пустое: Plugins &gt; XPTrailerCam &gt; <span class="ui">Window black or empty?</span>.</li>
 <li>Камера остановилась сама: смена вида останавливает её для безопасности; воспроизведите снова.</li>
-<li>Нет размытия или цвета: проверьте, не написано ли на вкладке «недоступно».</li>
-<li>Запись не начинается: прочитайте красный текст на вкладке «Съёмка»; используйте оконный режим / без рамки; окна больше 4096 x 2304 записать нельзя.</li>
-<li>AF фокусируется не туда: «Перезагрузить формы» на вкладке «Фокус» или проверьте точку AF.</li>
-<li>Журнал: строки, начинающиеся с [XPTrailerCam], в X-Plane 12/Log.txt; прикладывайте этот файл к сообщениям об ошибках.</li>
-</ul>
-<p class="foot">Эта страница открывается с вкладки «Справка» плагина. Она создаётся из tools/help_content.py.</p></body></html>
+<li>Нет размытия или цвета: проверьте, не написано ли на вкладке <span class="ui">недоступно</span>.</li>
+<li>Запись не начинается: прочитайте красный текст на вкладке <span class="ui">Съёмка</span>; используйте оконный режим / без рамки; окна больше 4096 x 2304 записать нельзя.</li>
+<li>AF фокусируется не туда: <span class="ui">Перезагрузить формы</span> на вкладке <span class="ui">Фокус</span> или проверьте точку AF.</li>
+<li>Журнал: строки, начинающиеся с <span class="ui">XPTrailerCam</span>, в X-Plane 12/Log.txt; прикладывайте этот файл к сообщениям об ошибках.</li>
+</ul></div></section></article></div></main><footer><div class="foot"><span class="grow">Эта страница открывается с вкладки «Справка» плагина. Она создаётся из tools/help_content.py.<br>X-Plane — товарный знак Laminar Research. XPTrailerCam — неофициальный плагин.</span><a href="https://github.com/murakami-ann/XPTrailerCam/releases">Скачать</a><a href="https://github.com/murakami-ann/XPTrailerCam/blob/main/LICENSE">MIT License</a></div></footer><a class="totop" href="#main" aria-label="Наверх">&uarr;</a><script>
+(function(){
+  var v=document.querySelectorAll('.video button');
+  v.forEach(function(b){b.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';
+    f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    b.parentNode.replaceChild(f,b);});});
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if('IntersectionObserver' in window&&links.length){
+    var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');});
+      var a=map[e.target.id];if(a){a.classList.add('on');a.setAttribute('aria-current','true');}}});},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('article section').forEach(function(s){io.observe(s);});
+  }
+  var dm=document.querySelector('.toc-m');
+  if(dm){dm.addEventListener('click',function(e){if(e.target.closest('a'))dm.open=false;});}
+  var t=document.querySelector('.totop');
+  if(t){addEventListener('scroll',function(){t.classList.toggle('show',scrollY>900);},{passive:true});}
+})();
+</script></body></html>

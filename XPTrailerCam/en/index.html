@@ -1,139 +1,304 @@
-<!DOCTYPE html><html lang='en'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XPTrailerCam user guide (v0.4.1)</title><style>body{font-family:'Yu Gothic UI','Segoe UI',sans-serif;background:#161616;color:#e8e8e8;max-width:900px;margin:32px auto;padding:0 20px;line-height:1.75}
-h1{color:#ee7da0;border-bottom:2px solid #5c1c2e;padding-bottom:8px}h2{color:#ee7da0;margin-top:40px;border-left:5px solid #ee7da0;padding-left:10px}
-a{color:#f0b0c4}code{background:#2a2a2a;border-radius:4px;padding:1px 6px;color:#ffd0a0}li{margin:5px 0}
-.toc{background:#202020;border-radius:8px;padding:12px 24px}.note{background:#2a1820;border-left:4px solid #ee7da0;padding:10px 14px}
-.langs{float:right;font-size:14px;margin-top:6px}.langs a,.langs b{margin-left:12px}
-.foot{color:#888;font-size:13px;margin:48px 0 24px;border-top:1px solid #333;padding-top:12px}
-@media (max-width:600px){body{margin:16px auto;padding:0 14px}.langs{float:none;display:block;margin-bottom:8px}}
-@media print{body{background:#fff;color:#000}.langs,.toc{display:none}h1,h2{color:#000}}</style></head><body><div class="langs"><a href="../ja/">日本語</a><b>English</b><a href="../ru/">Русский</a></div><h1>XPTrailerCam user guide (v0.4.1)</h1><p>A camera-work plug-in for shooting X-Plane 12 trailers: build shots (one camera move each), line them up, then play and record them with one click.</p><div class="toc"><b>Contents</b><ol style="list-style:none;padding-left:0"><li><a href="#s0">0. BEFORE YOU START</a></li><li><a href="#s1">1. YOUR FIRST SHOT (3 MINUTES)</a></li><li><a href="#s2">2. SHOTS AND WAYPOINTS (THE CAMERA PATH)</a></li><li><a href="#s3">3. QUICK BUILDERS (FOLLOW, ORBIT, RIGS)</a></li><li><a href="#s4">4. FRAMING AND LENS</a></li><li><a href="#s5">5. FOCUS BASICS</a></li><li><a href="#s6">6. AUTOFOCUS AND FREE FOCUS CONTROL</a></li><li><a href="#s7">7. THE 3-D MARKER AND RACK FOCUS</a></li><li><a href="#s8">8. LOOK (COLOUR, FILTERS, LENS EFFECTS)</a></li><li><a href="#s9">9. RECORDING (MP4)</a></li><li><a href="#s10">10. PHOTOS, PAUSE, FRAME STEP, COUNTDOWN</a></li><li><a href="#s11">11. AIRCRAFT CONTROLS AND PHOTO SPOTS</a></li><li><a href="#s12">12. SCENE (SLOW MOTION, TIME, WEATHER, CLEAN MODE)</a></li><li><a href="#s13">13. KEY AND JOYSTICK BINDINGS</a></li><li><a href="#s14">14. WHAT X-PLANE 12 DOES NOT ALLOW</a></li><li><a href="#s15">15. TROUBLESHOOTING</a></li></ol></div>
-<h2 id="s0">0. BEFORE YOU START</h2><ul>
-<li>Open the window from X-Plane&#x27;s menu Plugins &gt; XPTrailerCam &gt; Show / hide window.</li>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#09090b"><title>XPTrailerCam user guide (v0.4.1)</title><meta name="description" content="A camera-work plug-in for shooting X-Plane 12 trailers: build shots (one camera move each), line them up, then play and record them with one click."><style>
+:root{
+  --bg:#09090b;--surface:#18181b;--surface-2:#27272a;--line:#27272a;--line-soft:#1f1f23;
+  --text:#f4f4f5;--text-2:#a1a1aa;--text-3:#71717a;
+  --accent:#fb7185;--accent-strong:#f43f5e;--accent-soft:rgba(244,63,94,.12);--accent-line:rgba(251,113,133,.35);
+  --amber:#fbbf24;--amber-soft:rgba(251,191,36,.08);--amber-line:rgba(251,191,36,.3);
+  --radius:8px;--radius-lg:12px;
+  --font:"Inter","Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP",system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none;transition:color .15s ease-out}
+a:hover{color:#fda4af}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 16px;border-radius:var(--radius);z-index:20}
+.skip:focus{left:16px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(9,9,11,.8);backdrop-filter:saturate(180%) blur(12px);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line-soft)}
+.top-in{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:600;letter-spacing:-.01em}
+.brand:hover{color:var(--text)}
+.mark{width:28px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--accent-strong),#be123c);position:relative;
+  box-shadow:0 4px 16px rgba(244,63,94,.25)}
+.mark::before,.mark::after{content:"";position:absolute;left:0;right:0;height:4px;background:rgba(9,9,11,.85)}
+.mark::before{top:0;border-radius:5px 5px 0 0}.mark::after{bottom:0;border-radius:0 0 5px 5px}
+.ver{font-size:12px;font-weight:500;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;
+  font-variant-numeric:tabular-nums}
+.spacer{flex:1}
+.langs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.langs a,.langs span{font-size:13px;padding:4px 10px;border-radius:6px;color:var(--text-2);white-space:nowrap}
+.langs a:hover{color:var(--text);background:var(--surface-2)}
+.langs span{color:var(--text);background:var(--surface-2);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 16px;border-radius:var(--radius);
+  transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out}
+.btn-primary{background:var(--accent-strong);color:#fff}
+.btn-primary:hover{background:#e11d48;color:#fff}
+.btn-ghost{color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--surface);color:var(--text);border-color:var(--surface-2)}
+.top .btn{padding:6px 12px;font-size:13px}
+
+/* hero */
+.hero{max-width:1200px;margin:0 auto;padding:64px 24px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:44px;line-height:1.15;letter-spacing:-.025em;font-weight:700;margin:0 0 16px}
+.hero h1 .dim{color:var(--text-2);font-weight:600}
+.lead{font-size:18px;color:var(--text-2);margin:0 0 32px;max-width:36em}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.video{position:relative;aspect-ratio:16/9;border-radius:var(--radius-lg);overflow:hidden;background:#000;border:1px solid var(--line);
+  box-shadow:0 24px 64px -16px rgba(244,63,94,.18),0 8px 24px rgba(0,0,0,.4)}
+.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.video img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease-out,opacity .2s ease-out;opacity:.92}
+.video button:hover img{transform:scale(1.02);opacity:1}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:999px;background:rgba(244,63,94,.92);
+  display:grid;place-items:center;box-shadow:0 8px 32px rgba(244,63,94,.45);transition:transform .2s ease-out}
+.video button:hover .play{transform:scale(1.08)}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{font-size:13px;color:var(--text-3);margin-top:12px}
+.cap a{color:var(--text-2)}.cap a:hover{color:var(--text)}
+
+/* layout */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 96px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px}
+.toc{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding-bottom:16px}
+.toc-title{font-size:12px;font-weight:600;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px 12px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:flex;gap:10px;padding:6px 12px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:1.45;color:var(--text-2)}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--text);border-left-color:var(--accent)}
+.toc .n{color:var(--text-3);font-variant-numeric:tabular-nums;min-width:1.5em}
+.toc a.on .n{color:var(--accent)}
+.toc-m{display:none}
+article{max-width:720px;min-width:0}
+
+/* sections */
+section{padding:48px 0 8px;border-top:1px solid var(--line-soft)}
+section:first-child{border-top:0;padding-top:8px}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.num{flex:none;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);
+  border-radius:var(--radius);padding:2px 10px;font-variant-numeric:tabular-nums}
+h2{font-size:26px;line-height:1.35;letter-spacing:-.015em;font-weight:650;margin:0}
+h2 a.anchor{color:var(--text-3);opacity:0;margin-left:8px;font-weight:400;transition:opacity .15s ease-out}
+.sh:hover a.anchor,a.anchor:focus-visible{opacity:1}
+article p{margin:0 0 16px;color:var(--text)}
+ul.dots{list-style:none;margin:0 0 24px;padding:0}
+ul.dots li{position:relative;padding-left:22px;margin:10px 0;color:#d4d4d8}
+ul.dots li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:999px;background:var(--accent);opacity:.8}
+ol.steps{list-style:none;counter-reset:st;margin:0 0 24px;padding:0}
+ol.steps li{counter-increment:st;position:relative;padding:0 0 20px 48px;color:#e4e4e7}
+ol.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;
+  font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);font-variant-numeric:tabular-nums}
+ol.steps li::after{content:"";position:absolute;left:14px;top:32px;bottom:4px;width:1px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+.ui{display:inline-block;font-size:.88em;line-height:1.5;font-weight:500;color:var(--text);background:var(--surface);border:1px solid var(--line);
+  border-bottom-width:2px;border-radius:6px;padding:0 7px;margin:0 2px;white-space:nowrap}
+code{font-family:var(--mono);font-size:.86em;color:#fecdd3;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.18);
+  border-radius:6px;padding:1px 6px;word-break:break-all}
+section.intro .body{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px 28px 8px}
+section.limits .body{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:var(--radius-lg);padding:24px 28px 8px}
+section.limits ul.dots li::before{background:var(--amber)}
+.totop{position:fixed;right:24px;bottom:24px;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);color:var(--text-2);opacity:0;pointer-events:none;transition:opacity .2s ease-out}
+.totop.show{opacity:1;pointer-events:auto}.totop:hover{color:var(--text)}
+
+/* footer */
+footer{border-top:1px solid var(--line-soft)}
+.foot{max-width:1200px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--text-3)}
+.foot a{color:var(--text-2)}.foot a:hover{color:var(--text)}
+.foot .grow{flex:1;min-width:240px}
+
+/* language picker (index) */
+.pick{max-width:960px;margin:0 auto;padding:72px 24px 48px;text-align:center}
+.pick h1{font-size:48px;letter-spacing:-.03em;line-height:1.1;margin:0 0 16px}
+.pick .lead{margin:0 auto 40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 56px;text-align:left}
+.card{display:block;padding:24px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--line);color:var(--text);
+  transition:border-color .15s ease-out,transform .2s ease-out,background-color .15s ease-out}
+.card:hover{border-color:var(--accent-line);background:#1c1c20;color:var(--text);transform:translateY(-2px)}
+.card b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
+.card span{font-size:14px;color:var(--text-2)}
+.card i{float:right;font-style:normal;color:var(--accent)}
+.pick .video{max-width:720px;margin:0 auto}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding:40px 20px 32px;gap:32px}
+  .hero h1{font-size:34px}
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 20px 64px}
+  .toc{display:none}
+  .toc-m{display:block;margin:0 0 32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg)}
+  .toc-m summary{cursor:pointer;padding:14px 20px;font-weight:600;list-style:none}
+  .toc-m summary::-webkit-details-marker{display:none}
+  .toc-m summary::after{content:"+";float:right;color:var(--text-3)}
+  .toc-m[open] summary::after{content:"\2212"}
+  .toc-m ol{list-style:none;margin:0;padding:0 8px 12px}
+  .toc-m a{display:flex;gap:10px;padding:8px 12px;border-radius:6px;color:var(--text-2);font-size:15px}
+  .toc-m a:hover{background:var(--surface-2);color:var(--text)}
+  .toc-m .n{color:var(--text-3);min-width:1.5em;font-variant-numeric:tabular-nums}
+  .top .btn{display:none}
+  .cards{grid-template-columns:1fr}
+  .pick h1{font-size:36px}
+}
+@media (max-width:520px){.top-in{padding:0 16px;gap:10px}.ver{display:none}.langs{padding:3px;gap:2px}.langs a,.langs span{font-size:12px;padding:3px 7px}.brand{font-size:15px;gap:8px}h2{font-size:22px}section.intro .body,section.limits .body{padding:20px 18px 4px}}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--line:#d4d4d8;--line-soft:#e4e4e7;--text:#18181b;--text-2:#52525b;--text-3:#71717a;--accent:#be123c}
+  .top,.toc,.toc-m,.video,.cap,.totop,.actions{display:none!important}
+  .hero{display:block;padding:0 0 24px}.wrap{display:block;padding:0}section{break-inside:avoid-page}
+  ul.dots li,ol.steps li{color:#18181b}code{color:#9f1239;background:none}
+}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="top-in"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>XPTrailerCam</a><span class="ver">v0.4.1</span><span class="spacer"></span><nav class="langs" aria-label="Language"><a href="../ja/" hreflang="ja" lang="ja">日本語</a><span aria-current="page">English</span><a href="../ru/" hreflang="ru" lang="ru">Русский</a></nav><a class="btn btn-ghost" href="https://github.com/murakami-ann/XPTrailerCam/releases">Download</a></div></header><main id="main"><div class="hero"><div><span class="eyebrow">User guide · v0.4.1</span><h1>XPTrailerCam<br><span class="dim">User guide</span></h1><p class="lead">A camera-work plug-in for shooting X-Plane 12 trailers: build shots (one camera move each), line them up, then play and record them with one click.</p><div class="actions"><a class="btn btn-primary" href="#s1">Your first shot &rarr;</a><a class="btn btn-ghost" href="https://github.com/murakami-ann/XPTrailerCam/releases">Download</a></div></div><figure style="margin:0"><div class="video"><button type="button" data-id="1rUJzZ-Tei4" aria-label="Play the sample video: MizuNum A330 Trailer"><img src="https://i.ytimg.com/vi/1rUJzZ-Tei4/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true"></span></button></div><figcaption class="cap">Sample made with XPTrailerCam — <a href="https://www.youtube.com/watch?v=1rUJzZ-Tei4">MizuNum A330 Trailer</a> · by <a href="https://www.youtube.com/@MizNum">MizuNum</a></figcaption></figure></div><div class="wrap"><nav class="toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#s0"><span class="n">0</span><span>Before you start</span></a></li><li><a href="#s1"><span class="n">1</span><span>Your first shot (3 minutes)</span></a></li><li><a href="#s2"><span class="n">2</span><span>Shots and waypoints (the camera path)</span></a></li><li><a href="#s3"><span class="n">3</span><span>Quick builders (follow, orbit, rigs)</span></a></li><li><a href="#s4"><span class="n">4</span><span>Framing and lens</span></a></li><li><a href="#s5"><span class="n">5</span><span>Focus basics</span></a></li><li><a href="#s6"><span class="n">6</span><span>Autofocus and free focus control</span></a></li><li><a href="#s7"><span class="n">7</span><span>The 3-D marker and rack focus</span></a></li><li><a href="#s8"><span class="n">8</span><span>Look (colour, filters, lens effects)</span></a></li><li><a href="#s9"><span class="n">9</span><span>Recording (MP4)</span></a></li><li><a href="#s10"><span class="n">10</span><span>Photos, pause, frame step, countdown</span></a></li><li><a href="#s11"><span class="n">11</span><span>Aircraft controls and photo spots</span></a></li><li><a href="#s12"><span class="n">12</span><span>Scene (slow motion, time, weather, clean mode)</span></a></li><li><a href="#s13"><span class="n">13</span><span>Key and joystick bindings</span></a></li><li><a href="#s14"><span class="n">14</span><span>What X-Plane 12 does not allow</span></a></li><li><a href="#s15"><span class="n">15</span><span>Troubleshooting</span></a></li></ol></nav><article><details class="toc-m"><summary>Contents</summary><ol><li><a href="#s0"><span class="n">0</span><span>Before you start</span></a></li><li><a href="#s1"><span class="n">1</span><span>Your first shot (3 minutes)</span></a></li><li><a href="#s2"><span class="n">2</span><span>Shots and waypoints (the camera path)</span></a></li><li><a href="#s3"><span class="n">3</span><span>Quick builders (follow, orbit, rigs)</span></a></li><li><a href="#s4"><span class="n">4</span><span>Framing and lens</span></a></li><li><a href="#s5"><span class="n">5</span><span>Focus basics</span></a></li><li><a href="#s6"><span class="n">6</span><span>Autofocus and free focus control</span></a></li><li><a href="#s7"><span class="n">7</span><span>The 3-D marker and rack focus</span></a></li><li><a href="#s8"><span class="n">8</span><span>Look (colour, filters, lens effects)</span></a></li><li><a href="#s9"><span class="n">9</span><span>Recording (MP4)</span></a></li><li><a href="#s10"><span class="n">10</span><span>Photos, pause, frame step, countdown</span></a></li><li><a href="#s11"><span class="n">11</span><span>Aircraft controls and photo spots</span></a></li><li><a href="#s12"><span class="n">12</span><span>Scene (slow motion, time, weather, clean mode)</span></a></li><li><a href="#s13"><span class="n">13</span><span>Key and joystick bindings</span></a></li><li><a href="#s14"><span class="n">14</span><span>What X-Plane 12 does not allow</span></a></li><li><a href="#s15"><span class="n">15</span><span>Troubleshooting</span></a></li></ol></details><section id="s0" class="intro"><div class="sh"><span class="num">0</span><h2>Before you start<a class="anchor" href="#s0" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>Open the window from X-Plane's menu Plugins &gt; XPTrailerCam &gt; Show / hide window.</li>
 <li>Hover over any button or value: the strip at the bottom of the window explains what it does.</li>
 <li>Value boxes with a thin underline can be typed into: double-click, type, Enter to confirm, Esc to cancel, Up / Down arrows to step (Shift = x10).</li>
-<li>Hold a - / + button to repeat. Hold Shift (or the key bound to xptrailercam/precise) for 1/10 steps.</li>
+<li>Hold a - / + button to repeat. Hold Shift (or the key bound to <code>xptrailercam/precise</code>) for 1/10 steps.</li>
 <li>Play selected, Play all, Stop and Rec at the top work from every tab.</li>
 <li>Switch the language with the flags on the Settings tab.</li>
 <li>Everything is saved automatically. Shots are saved per aircraft.</li>
-</ul>
-<h2 id="s1">1. YOUR FIRST SHOT (3 MINUTES)</h2><ol>
-<li>On the Shots tab, under &#x27;Add from a template&#x27;, click &#x27;Orbit Slow&#x27;. A new shot appears in the list.</li>
-<li>Click &#x27;Play selected&#x27; at the top: the camera moves by itself. &#x27;Stop&#x27; ends it.</li>
-<li>To make your own: set up the first picture with X-Plane&#x27;s normal view controls, then click &#x27;Save start&#x27; on the Frame tab.</li>
-<li>Move to the last picture and click &#x27;Save end&#x27;. Play again: the camera glides from start to end.</li>
-<li>With several shots, click &#x27;Play all&#x27;: ticked shots play one after another.</li>
-<li>To make a video straight away, switch on &#x27;Record automatically while shots play&#x27; on the Studio tab and play again.</li>
-</ol>
-<h2 id="s2">2. SHOTS AND WAYPOINTS (THE CAMERA PATH)</h2><ul>
+</ul></div></section>
+<section id="s1"><div class="sh"><span class="num">1</span><h2>Your first shot (3 minutes)<a class="anchor" href="#s1" aria-label="#">#</a></h2></div><div class="body"><ol class="steps">
+<li>On the Shots tab, under <span class="ui">Add from a template</span>, click <span class="ui">Orbit Slow</span>. A new shot appears in the list.</li>
+<li>Click <span class="ui">Play selected</span> at the top: the camera moves by itself. <span class="ui">Stop</span> ends it.</li>
+<li>To make your own: set up the first picture with X-Plane's normal view controls, then click <span class="ui">Save start</span> on the Frame tab.</li>
+<li>Move to the last picture and click <span class="ui">Save end</span>. Play again: the camera glides from start to end.</li>
+<li>With several shots, click <span class="ui">Play all</span>: ticked shots play one after another.</li>
+<li>To make a video straight away, switch on <span class="ui">Record automatically while shots play</span> on the Studio tab and play again.</li>
+</ol></div></section>
+<section id="s2"><div class="sh"><span class="num">2</span><h2>Shots and waypoints (the camera path)<a class="anchor" href="#s2" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>A shot is one camera move: a start, an end and up to 32 waypoints between them.</li>
 </ul>
-<ol>
+<ol class="steps">
 <li>Select a shot and save its start and end.</li>
-<li>Move the view to where the camera should pass and click &#x27;+ Add before the end&#x27;. To put a point in between, click [+] on the row before it: the view is inserted right after that row. &#x27;+ Insert here&#x27; on the Start row puts it first.</li>
+<li>Move the view to where the camera should pass and click <span class="ui">+ Add before the end</span>. To put a point in between, click <span class="ui">+</span> on the row before it: the view is inserted right after that row. <span class="ui">+ Insert here</span> on the Start row puts it first.</li>
 <li>Row buttons: Go (look at that point) / Replace (with the current view) / Up / Down (change the order) / Copy (a brief hold at that spot) / Del.</li>
-<li>Time box: when the camera passes the point, in % of the shot. &#x27;auto&#x27; keeps an even speed along the path. Double-click and type a number to fix it; 0 goes back to auto.</li>
+<li>Time box: when the camera passes the point, in % of the shot. <span class="ui">auto</span> keeps an even speed along the path. Double-click and type a number to fix it; 0 goes back to auto.</li>
 <li>Path shape: Smooth (natural wide curves, recommended) / Tight (hugs the points, for threading through gaps) / Straight (like a rail).</li>
 <li>Easing: Linear / In / Out / In-out / Smooth (the softest, recommended).</li>
 </ol>
-<ul>
+<ul class="dots">
 <li>Camera attached to: each shot can move with the aircraft (like X-Camera), stay fixed to the scenery, or sit in the cockpit. Switching keeps the saved points where they are.</li>
-<li>Dolly zoom keeps the subject&#x27;s size while the background stretches: switch it on in the shot settings.</li>
-</ul>
-<h2 id="s3">3. QUICK BUILDERS (FOLLOW, ORBIT, RIGS)</h2><ul>
-<li>&#x27;Follow cameras&#x27; on the Shots tab make a shot from the current view: set up the picture first.</li>
+<li>Dolly zoom keeps the subject's size while the background stretches: switch it on in the shot settings.</li>
+</ul></div></section>
+<section id="s3"><div class="sh"><span class="num">3</span><h2>Quick builders (follow, orbit, rigs)<a class="anchor" href="#s3" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li><span class="ui">Follow cameras</span> on the Shots tab make a shot from the current view: set up the picture first.</li>
 <li>Chase flies along with the aircraft. Track from the ground stands still and pans. Fly-by waits ahead on the flight path.</li>
 <li>Orbit (clockwise / anticlockwise) circles the aircraft at the current distance and height (8 waypoints); set the speed with the duration.</li>
 <li>Camera rig: Tripod / Gimbal / Handheld / Drone / Crane / Rail dolly set shake, easing and path shape like real equipment.</li>
-<li>Export the camera path writes the move at 30 fps as CSV and .chan (Nuke, Blender&#x27;s .chan import, Fusion / DaVinci Resolve). Metres from the first frame; X east, Y up, Z south.</li>
-</ul>
-<h2 id="s4">4. FRAMING AND LENS</h2><ul>
+<li>Export the camera path writes the move at 30 fps as CSV and .chan (Nuke, Blender's .chan import, Fusion / DaVinci Resolve). Metres from the first frame; X east, Y up, Z south.</li>
+</ul></div></section>
+<section id="s4"><div class="sh"><span class="num">4</span><h2>Framing and lens<a class="anchor" href="#s4" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>Frame tab: move the camera (right / up / forward) and turn it (yaw / pitch / roll) by numbers; choose the step size. In outside views the first click holds the view (Stop releases it).</li>
-<li>Manual camera: a free camera flown with keys or a gamepad; you can move while zooming. X-Plane&#x27;s own view keys work too.</li>
+<li>Manual camera: a free camera flown with keys or a gamepad; you can move while zooming. X-Plane's own view keys work too.</li>
 <li>Camera tab &gt; Lens: focal-length buttons zoom smoothly; double-click the value to type it. Wide (16-24 mm) = drama, normal (35-50 mm) = natural, long (85 mm+) = compressed background and easier blur.</li>
 <li>Frame ratio: 2.39:1 (cinema), 2.00, 1.85, 16:9, 4:3, 1:1, 9:16 (vertical). Bars show in recordings and photos.</li>
 <li>Guides: rule of thirds, centre mark, safe area. They can hide while playing.</li>
 <li>Exposure: auto (+ compensation) or manual (ISO, shutter, f-number). Shutter only changes brightness (X-Plane has no motion blur).</li>
-</ul>
-<h2 id="s5">5. FOCUS BASICS</h2><ol>
-<li>On the Focus tab switch on &#x27;Use depth of field&#x27;.</li>
+</ul></div></section>
+<section id="s5"><div class="sh"><span class="num">5</span><h2>Focus basics<a class="anchor" href="#s5" aria-label="#">#</a></h2></div><div class="body"><ol class="steps">
+<li>On the Focus tab switch on <span class="ui">Use depth of field</span>.</li>
 <li>Pick an f-number: small (F1.4-2.8) = strong background blur. Long lenses and close subjects blur more.</li>
-<li>Choose what to focus on: Aircraft (always its centre) / Cockpit (pilot&#x27;s eye point) / Look-at (where the playing shot looks) / Marker / Distance / Continuous AF / Tracking AF.</li>
+<li>Choose what to focus on: Aircraft (always its centre) / Cockpit (pilot's eye point) / Look-at (where the playing shot looks) / Marker / Distance / Continuous AF / Tracking AF.</li>
 <li>The orange brackets and the distance show the focus point (hidden in recordings and photos).</li>
-<li>&#x27;Focus follow&#x27; sets how fast the focus catches up: larger = slower, like a focus puller.</li>
-</ol>
-<h2 id="s6">6. AUTOFOCUS AND FREE FOCUS CONTROL</h2><ul>
-<li>Continuous AF keeps whatever is at the AF point in focus: your aircraft&#x27;s real shape, other aircraft or the ground.</li>
+<li><span class="ui">Focus follow</span> sets how fast the focus catches up: larger = slower, like a focus puller.</li>
+</ol></div></section>
+<section id="s6"><div class="sh"><span class="num">6</span><h2>Autofocus and free focus control<a class="anchor" href="#s6" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>Continuous AF keeps whatever is at the AF point in focus: your aircraft's real shape, other aircraft or the ground.</li>
 <li>Single AF focuses once on what is at the AF point and keeps that spot with the marker.</li>
-<li>Tracking AF: click &#x27;Click to track&#x27;, then click the thing on the screen. A part of your aircraft (say, the left engine), another aircraft or a spot on the ground stays in focus as everything moves. Right-click cancels.</li>
-<li>Manual (MF): you set the distance. Hold Nearer / Further; bind xptrailercam/focus_near and focus_far to keys or joystick buttons to use them like a focus ring.</li>
-<li>AF point: normally the centre. &#x27;Click to place&#x27; puts it on a subject near the edge; fine-tune with the numbers.</li>
+<li>Tracking AF: click <span class="ui">Click to track</span>, then click the thing on the screen. A part of your aircraft (say, the left engine), another aircraft or a spot on the ground stays in focus as everything moves. Right-click cancels.</li>
+<li>Manual (MF): you set the distance. Hold Nearer / Further; bind <code>xptrailercam/focus_near</code> and focus_far to keys or joystick buttons to use them like a focus ring.</li>
+<li>AF point: normally the centre. <span class="ui">Click to place</span> puts it on a subject near the edge; fine-tune with the numbers.</li>
 <li>Focus trim: added to the distance in every mode (e.g. +1.5 m to move from the nose to the windscreen).</li>
 <li>What AF can see: your aircraft from the .obj files in its .acf (panels, seats, yokes, fuselage, wings), so cockpit instruments work; other aircraft as spheres; the terrain. Scenery objects such as airport buildings cannot be seen (plugins cannot read where they are): place the marker by hand.</li>
-</ul>
-<h2 id="s7">7. THE 3-D MARKER AND RACK FOCUS</h2><ul>
-<li>&#x27;Focus on the centre (AF)&#x27; places the marker on what is at the AF point and focuses there.</li>
-<li>&#x27;Marker at the focus distance&#x27; places it at the current focus distance and focuses there.</li>
+</ul></div></section>
+<section id="s7"><div class="sh"><span class="num">7</span><h2>The 3-D marker and rack focus<a class="anchor" href="#s7" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li><span class="ui">Focus on the centre (AF)</span> places the marker on what is at the AF point and focuses there.</li>
+<li><span class="ui">Marker at the focus distance</span> places it at the current focus distance and focuses there.</li>
 <li>The marker can ride on the aircraft (wing tip, engine) or stay on the ground (signs, buildings).</li>
 <li>Nudge it with the numbers or Nearer / Further; double-click to type.</li>
-<li>Rack focus: on &#x27;Per-shot focus&#x27;, give a shot different start and end targets; the focus moves between 25 % and 75 % of the shot (e.g. instruments -&gt; runway outside).</li>
-</ul>
-<h2 id="s8">8. LOOK (COLOUR, FILTERS, LENS EFFECTS)</h2><ul>
-<li>White balance works like a camera&#x27;s: higher = warmer, lower = cooler, 6500 K = unchanged. Preset buttons included.</li>
+<li>Rack focus: on <span class="ui">Per-shot focus</span>, give a shot different start and end targets; the focus moves between 25 % and 75 % of the shot (e.g. instruments -&gt; runway outside).</li>
+</ul></div></section>
+<section id="s8"><div class="sh"><span class="num">8</span><h2>Look (colour, filters, lens effects)<a class="anchor" href="#s8" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>White balance works like a camera's: higher = warmer, lower = cooler, 6500 K = unchanged. Preset buttons included.</li>
 <li>Tint: green (-) to magenta (+).</li>
 <li>Brightness in stops (+1 = twice as bright), applied last.</li>
 <li>Contrast and saturation: 100 % = unchanged; saturation 0 % = black and white.</li>
 <li>Filters: Mono, Sepia, Vivid, Cool, Warm, Cinematic, Faded film, Hard mono, Dusk, Night blue, with a strength control; they combine with the adjustments.</li>
 <li>Vignette and film grain are drawn over the picture by the plugin and show in recordings and photos.</li>
 <li>Bloom: glow around bright lights (experimental).</li>
-<li>&#x27;Reset every look setting&#x27; restores X-Plane&#x27;s colours; disabling the plugin restores them too.</li>
-</ul>
-<h2 id="s9">9. RECORDING (MP4)</h2><ol>
+<li><span class="ui">Reset every look setting</span> restores X-Plane's colours; disabling the plugin restores them too.</li>
+</ul></div></section>
+<section id="s9"><div class="sh"><span class="num">9</span><h2>Recording (MP4)<a class="anchor" href="#s9" aria-label="#">#</a></h2></div><div class="body"><ol class="steps">
 <li>On the Studio tab choose the frame rate (30 / 60 fps), sound (Off / X-Plane only / Everything) and quality (Standard / High / Highest).</li>
-<li>By hand: &#x27;● Rec&#x27; at the top or &#x27;● Start recording&#x27; on the Studio tab; press again to stop and save.</li>
-<li>With shots: switch on &#x27;Record automatically while shots play&#x27;. Recording starts the moment you press Play and stops when playback ends. &#x27;Play all&#x27; makes one video of the whole sequence.</li>
-<li>Files go to X-Plane 12/Output/XPTrailerCam, named by date and time (&#x27;Open folder&#x27;).</li>
+<li>By hand: <span class="ui">● Rec</span> at the top or <span class="ui">● Start recording</span> on the Studio tab; press again to stop and save.</li>
+<li>With shots: switch on <span class="ui">Record automatically while shots play</span>. Recording starts the moment you press Play and stops when playback ends. <span class="ui">Play all</span> makes one video of the whole sequence.</li>
+<li>Files go to X-Plane 12/Output/XPTrailerCam, named by date and time (<span class="ui">Open folder</span>).</li>
 </ol>
-<ul>
-<li>Keep &#x27;Hide this window while recording&#x27; on so the window is not filmed; guides and focus marks hide too.</li>
-<li>How it works: Windows desktop duplication grabs the X-Plane window and your graphics card&#x27;s H.264 encoder saves it (X-Plane does not give plugins its Vulkan frames). Sound comes from Windows loopback capture (WASAPI) as AAC in the same MP4; &#x27;X-Plane only&#x27; records just X-Plane&#x27;s process (Windows 10 2004+, otherwise everything); silence is filled by the clock so sound stays in sync. Anything covering the window is filmed. Exclusive full screen may block it: use windowed or borderless. Up to 4096 x 2304.</li>
-</ul>
-<h2 id="s10">10. PHOTOS, PAUSE, FRAME STEP, COUNTDOWN</h2><ul>
+<ul class="dots">
+<li>Keep <span class="ui">Hide this window while recording</span> on so the window is not filmed; guides and focus marks hide too.</li>
+<li>How it works: Windows desktop duplication grabs the X-Plane window and your graphics card's H.264 encoder saves it (X-Plane does not give plugins its Vulkan frames). Sound comes from Windows loopback capture (WASAPI) as AAC in the same MP4; <span class="ui">X-Plane only</span> records just X-Plane's process (Windows 10 2004+, otherwise everything); silence is filled by the clock so sound stays in sync. Anything covering the window is filmed. Exclusive full screen may block it: use windowed or borderless. Up to 4096 x 2304.</li>
+</ul></div></section>
+<section id="s10"><div class="sh"><span class="num">10</span><h2>Photos, pause, frame step, countdown<a class="anchor" href="#s10" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>Take a picture hides the window and guides for a moment and saves an X-Plane screenshot (X-Plane 12/Output/screenshots).</li>
 <li>Pause stops the simulator so you can compose at leisure; the camera still moves.</li>
 <li>Step: one frame while paused; a short slow play in replay. Step back works in replay only.</li>
 <li>Countdown: with 3 / 5 / 10 s the Play buttons count down in the middle of the screen first.</li>
-<li>Mouse cursor (Studio tab): Always (default, recommended) / Hide while shooting (playing, recording, countdown, clean mode) / Always hide. The plug-in&#x27;s own recordings and photos never contain the cursor, so hiding it only matters when recording the screen with other software such as OBS. It always shows over this window.</li>
-</ul>
-<h2 id="s11">11. AIRCRAFT CONTROLS AND PHOTO SPOTS</h2><ul>
+<li>Mouse cursor (Studio tab): Always (default, recommended) / Hide while shooting (playing, recording, countdown, clean mode) / Always hide. The plug-in's own recordings and photos never contain the cursor, so hiding it only matters when recording the screen with other software such as OBS. It always shows over this window.</li>
+</ul></div></section>
+<section id="s11"><div class="sh"><span class="num">11</span><h2>Aircraft controls and photo spots<a class="anchor" href="#s11" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>Lights: landing, taxi, nav, beacon and strobe toggle on each click.</li>
 <li>Gear, flaps and speed brake by button.</li>
 <li>Control surfaces and nose wheel: hold the elevator, ailerons and rudder (nose wheel on the ground) at an angle. They do not move while paused: resume briefly, then pause. Release before flying.</li>
-<li>Photo spots: save where the aircraft sits and return later with Go (like X-Plane&#x27;s relocation, engines running).</li>
-</ul>
-<h2 id="s12">12. SCENE (SLOW MOTION, TIME, WEATHER, CLEAN MODE)</h2><ul>
-<li>Slow motion: replay a flown scene (Start replay -&gt; Rewind -&gt; Slow play) and play your shot meanwhile. &#x27;Camera speed&#x27; slows the camera to 25 % / 50 %.</li>
+<li>Photo spots: save where the aircraft sits and return later with Go (like X-Plane's relocation, engines running).</li>
+</ul></div></section>
+<section id="s12"><div class="sh"><span class="num">12</span><h2>Scene (slow motion, time, weather, clean mode)<a class="anchor" href="#s12" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>Slow motion: replay a flown scene (Start replay -&gt; Rewind -&gt; Slow play) and play your shot meanwhile. <span class="ui">Camera speed</span> slows the camera to 25 % / 50 %.</li>
 <li>Time: buttons for dawn to night and +/- 1 / 15 minute steps.</li>
-<li>Weather: switches X-Plane&#x27;s weather preset; clouds take a moment.</li>
-<li>Clean mode hides this window, guides, focus marks and the yoke; come back with the xptrailercam/clean_mode key or Plugins &gt; XPTrailerCam &gt; Clean mode.</li>
-</ul>
-<h2 id="s13">13. KEY AND JOYSTICK BINDINGS</h2><ul>
-<li>In X-Plane Settings &gt; Keyboard (or Joystick) search &#x27;xptrailercam&#x27; to bind:</li>
+<li>Weather: switches X-Plane's weather preset; clouds take a moment.</li>
+<li>Clean mode hides this window, guides, focus marks and the yoke; come back with the <code>xptrailercam/clean_mode</code> key or Plugins &gt; XPTrailerCam &gt; Clean mode.</li>
+</ul></div></section>
+<section id="s13"><div class="sh"><span class="num">13</span><h2>Key and joystick bindings<a class="anchor" href="#s13" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>In X-Plane Settings &gt; Keyboard (or Joystick) search <span class="ui">xptrailercam</span> to bind:</li>
 <li>toggle_window / play_selected / play_sequence / stop / play_countdown / record / photo / photo_pause / frame_step</li>
 <li>focus_near / focus_far (hold to pull focus) / af_once / pick_focus</li>
 <li>manual_toggle and the move / look / zoom keys / precise (hold for 1/10 steps) / clean_mode</li>
-</ul>
-<h2 id="s14">14. WHAT X-PLANE 12 DOES NOT ALLOW</h2><ul>
+</ul></div></section>
+<section id="s14" class="limits"><div class="sh"><span class="num">14</span><h2>What X-Plane 12 does not allow<a class="anchor" href="#s14" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
 <li>Chromatic aberration, lens distortion and real motion blur: X-Plane does not give plugins the rendered image. Panning moves can be made with the follow cameras.</li>
 <li>AF on scenery buildings (.obj): plugins cannot read where they are placed; place the marker by hand.</li>
 <li>Doors, dirt and damage: every aircraft does them differently.</li>
 <li>A list of real-world spots, placing several aircraft or people: no common X-Plane mechanism (use photo spots).</li>
-<li>Blur and colour use X-Plane&#x27;s internal (unpublished) art controls and may stop working after an X-Plane update.</li>
-</ul>
-<h2 id="s15">15. TROUBLESHOOTING</h2><ul>
-<li>Window black or empty: Plugins &gt; XPTrailerCam &gt; &#x27;Window black or empty?&#x27;.</li>
+<li>Blur and colour use X-Plane's internal (unpublished) art controls and may stop working after an X-Plane update.</li>
+</ul></div></section>
+<section id="s15"><div class="sh"><span class="num">15</span><h2>Troubleshooting<a class="anchor" href="#s15" aria-label="#">#</a></h2></div><div class="body"><ul class="dots">
+<li>Window black or empty: Plugins &gt; XPTrailerCam &gt; <span class="ui">Window black or empty?</span>.</li>
 <li>The camera stopped by itself: changing the view stops it for safety; play again.</li>
-<li>No blur or colour: check whether a tab says &#x27;not available&#x27;.</li>
+<li>No blur or colour: check whether a tab says <span class="ui">not available</span>.</li>
 <li>Recording does not start: read the red text on the Studio tab; use windowed / borderless; windows above 4096 x 2304 cannot be recorded.</li>
-<li>AF focuses on the wrong thing: &#x27;Reload the shapes&#x27; on the Focus tab, or check the AF point.</li>
-<li>Log: lines starting with [XPTrailerCam] in X-Plane 12/Log.txt; attach this file to bug reports.</li>
-</ul>
-<p class="foot">This page opens from the plug-in&#x27;s Help tab. It is generated from tools/help_content.py.</p></body></html>
+<li>AF focuses on the wrong thing: <span class="ui">Reload the shapes</span> on the Focus tab, or check the AF point.</li>
+<li>Log: lines starting with <span class="ui">XPTrailerCam</span> in X-Plane 12/Log.txt; attach this file to bug reports.</li>
+</ul></div></section></article></div></main><footer><div class="foot"><span class="grow">This page opens from the plug-in&#x27;s Help tab. It is generated from tools/help_content.py.<br>X-Plane is a trademark of Laminar Research. XPTrailerCam is an unofficial plug-in.</span><a href="https://github.com/murakami-ann/XPTrailerCam/releases">Download</a><a href="https://github.com/murakami-ann/XPTrailerCam/blob/main/LICENSE">MIT License</a></div></footer><a class="totop" href="#main" aria-label="Back to top">&uarr;</a><script>
+(function(){
+  var v=document.querySelectorAll('.video button');
+  v.forEach(function(b){b.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';
+    f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    b.parentNode.replaceChild(f,b);});});
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if('IntersectionObserver' in window&&links.length){
+    var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');});
+      var a=map[e.target.id];if(a){a.classList.add('on');a.setAttribute('aria-current','true');}}});},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('article section').forEach(function(s){io.observe(s);});
+  }
+  var dm=document.querySelector('.toc-m');
+  if(dm){dm.addEventListener('click',function(e){if(e.target.closest('a'))dm.open=false;});}
+  var t=document.querySelector('.totop');
+  if(t){addEventListener('scroll',function(){t.classList.toggle('show',scrollY>900);},{passive:true});}
+})();
+</script></body></html>
