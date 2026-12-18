@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang='en'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XPTrailerCam user guide (v0.4)</title><style>body{font-family:'Yu Gothic UI','Segoe UI',sans-serif;background:#161616;color:#e8e8e8;max-width:900px;margin:32px auto;padding:0 20px;line-height:1.75}
+h1{color:#ee7da0;border-bottom:2px solid #5c1c2e;padding-bottom:8px}h2{color:#ee7da0;margin-top:40px;border-left:5px solid #ee7da0;padding-left:10px}
+a{color:#f0b0c4}code{background:#2a2a2a;border-radius:4px;padding:1px 6px;color:#ffd0a0}li{margin:5px 0}
+.toc{background:#202020;border-radius:8px;padding:12px 24px}.note{background:#2a1820;border-left:4px solid #ee7da0;padding:10px 14px}
+.langs{float:right;font-size:14px;margin-top:6px}.langs a,.langs b{margin-left:12px}
+.foot{color:#888;font-size:13px;margin:48px 0 24px;border-top:1px solid #333;padding-top:12px}
+@media (max-width:600px){body{margin:16px auto;padding:0 14px}.langs{float:none;display:block;margin-bottom:8px}}
+@media print{body{background:#fff;color:#000}.langs,.toc{display:none}h1,h2{color:#000}}</style></head><body><div class="langs"><a href="../ja/">日本語</a><b>English</b><a href="../ru/">Русский</a></div><h1>XPTrailerCam user guide (v0.4)</h1><p>A camera-work plug-in for shooting X-Plane 12 trailers: build shots (one camera move each), line them up, then play and record them with one click.</p><div class="toc"><b>Contents</b><ol style="list-style:none;padding-left:0"><li><a href="#s0">0. BEFORE YOU START</a></li><li><a href="#s1">1. YOUR FIRST SHOT (3 MINUTES)</a></li><li><a href="#s2">2. SHOTS AND WAYPOINTS (THE CAMERA PATH)</a></li><li><a href="#s3">3. QUICK BUILDERS (FOLLOW, ORBIT, RIGS)</a></li><li><a href="#s4">4. FRAMING AND LENS</a></li><li><a href="#s5">5. FOCUS BASICS</a></li><li><a href="#s6">6. AUTOFOCUS AND FREE FOCUS CONTROL</a></li><li><a href="#s7">7. THE 3-D MARKER AND RACK FOCUS</a></li><li><a href="#s8">8. LOOK (COLOUR, FILTERS, LENS EFFECTS)</a></li><li><a href="#s9">9. RECORDING (MP4)</a></li><li><a href="#s10">10. PHOTOS, PAUSE, FRAME STEP, COUNTDOWN</a></li><li><a href="#s11">11. AIRCRAFT CONTROLS AND PHOTO SPOTS</a></li><li><a href="#s12">12. SCENE (SLOW MOTION, TIME, WEATHER, CLEAN MODE)</a></li><li><a href="#s13">13. KEY AND JOYSTICK BINDINGS</a></li><li><a href="#s14">14. WHAT X-PLANE 12 DOES NOT ALLOW</a></li><li><a href="#s15">15. TROUBLESHOOTING</a></li></ol></div>
+<h2 id="s0">0. BEFORE YOU START</h2><ul>
+<li>Open the window from X-Plane&#x27;s menu Plugins &gt; XPTrailerCam &gt; Show / hide window.</li>
+<li>Hover over any button or value: the strip at the bottom of the window explains what it does.</li>
+<li>Value boxes with a thin underline can be typed into: double-click, type, Enter to confirm, Esc to cancel, Up / Down arrows to step (Shift = x10).</li>
+<li>Hold a - / + button to repeat. Hold Shift (or the key bound to xptrailercam/precise) for 1/10 steps.</li>
+<li>Play selected, Play all, Stop and Rec at the top work from every tab.</li>
+<li>Switch the language with the flags on the Settings tab.</li>
+<li>Everything is saved automatically. Shots are saved per aircraft.</li>
+</ul>
+<h2 id="s1">1. YOUR FIRST SHOT (3 MINUTES)</h2><ol>
+<li>On the Shots tab, under &#x27;Add from a template&#x27;, click &#x27;Orbit Slow&#x27;. A new shot appears in the list.</li>
+<li>Click &#x27;Play selected&#x27; at the top: the camera moves by itself. &#x27;Stop&#x27; ends it.</li>
+<li>To make your own: set up the first picture with X-Plane&#x27;s normal view controls, then click &#x27;Save start&#x27; on the Frame tab.</li>
+<li>Move to the last picture and click &#x27;Save end&#x27;. Play again: the camera glides from start to end.</li>
+<li>With several shots, click &#x27;Play all&#x27;: ticked shots play one after another.</li>
+<li>To make a video straight away, switch on &#x27;Record automatically while shots play&#x27; on the Studio tab and play again.</li>
+</ol>
+<h2 id="s2">2. SHOTS AND WAYPOINTS (THE CAMERA PATH)</h2><ul>
+<li>A shot is one camera move: a start, an end and up to 32 waypoints between them.</li>
+</ul>
+<ol>
+<li>Select a shot and save its start and end.</li>
+<li>Move the view to where the camera should pass and click &#x27;+ Add before the end&#x27;. To put a point in between, click [+] on the row before it: the view is inserted right after that row. &#x27;+ Insert here&#x27; on the Start row puts it first.</li>
+<li>Row buttons: Go (look at that point) / Replace (with the current view) / Up / Down (change the order) / Copy (a brief hold at that spot) / Del.</li>
+<li>Time box: when the camera passes the point, in % of the shot. &#x27;auto&#x27; keeps an even speed along the path. Double-click and type a number to fix it; 0 goes back to auto.</li>
+<li>Path shape: Smooth (natural wide curves, recommended) / Tight (hugs the points, for threading through gaps) / Straight (like a rail).</li>
+<li>Easing: Linear / In / Out / In-out / Smooth (the softest, recommended).</li>
+</ol>
+<ul>
+<li>Camera attached to: each shot can move with the aircraft (like X-Camera), stay fixed to the scenery, or sit in the cockpit. Switching keeps the saved points where they are.</li>
+<li>Dolly zoom keeps the subject&#x27;s size while the background stretches: switch it on in the shot settings.</li>
+</ul>
+<h2 id="s3">3. QUICK BUILDERS (FOLLOW, ORBIT, RIGS)</h2><ul>
+<li>&#x27;Follow cameras&#x27; on the Shots tab make a shot from the current view: set up the picture first.</li>
+<li>Chase flies along with the aircraft. Track from the ground stands still and pans. Fly-by waits ahead on the flight path.</li>
+<li>Orbit (clockwise / anticlockwise) circles the aircraft at the current distance and height (8 waypoints); set the speed with the duration.</li>
+<li>Camera rig: Tripod / Gimbal / Handheld / Drone / Crane / Rail dolly set shake, easing and path shape like real equipment.</li>
+<li>Export the camera path writes the move at 30 fps as CSV and .chan (Nuke, Blender&#x27;s .chan import, Fusion / DaVinci Resolve). Metres from the first frame; X east, Y up, Z south.</li>
+</ul>
+<h2 id="s4">4. FRAMING AND LENS</h2><ul>
+<li>Frame tab: move the camera (right / up / forward) and turn it (yaw / pitch / roll) by numbers; choose the step size. In outside views the first click holds the view (Stop releases it).</li>
+<li>Manual camera: a free camera flown with keys or a gamepad; you can move while zooming. X-Plane&#x27;s own view keys work too.</li>
+<li>Camera tab &gt; Lens: focal-length buttons zoom smoothly; double-click the value to type it. Wide (16-24 mm) = drama, normal (35-50 mm) = natural, long (85 mm+) = compressed background and easier blur.</li>
+<li>Frame ratio: 2.39:1 (cinema), 2.00, 1.85, 16:9, 4:3, 1:1, 9:16 (vertical). Bars show in recordings and photos.</li>
+<li>Guides: rule of thirds, centre mark, safe area. They can hide while playing.</li>
+<li>Exposure: auto (+ compensation) or manual (ISO, shutter, f-number). Shutter only changes brightness (X-Plane has no motion blur).</li>
+</ul>
+<h2 id="s5">5. FOCUS BASICS</h2><ol>
+<li>On the Focus tab switch on &#x27;Use depth of field&#x27;.</li>
+<li>Pick an f-number: small (F1.4-2.8) = strong background blur. Long lenses and close subjects blur more.</li>
+<li>Choose what to focus on: Aircraft (always its centre) / Cockpit (pilot&#x27;s eye point) / Look-at (where the playing shot looks) / Marker / Distance / Continuous AF / Tracking AF.</li>
+<li>The orange brackets and the distance show the focus point (hidden in recordings and photos).</li>
+<li>&#x27;Focus follow&#x27; sets how fast the focus catches up: larger = slower, like a focus puller.</li>
+</ol>
+<h2 id="s6">6. AUTOFOCUS AND FREE FOCUS CONTROL</h2><ul>
+<li>Continuous AF keeps whatever is at the AF point in focus: your aircraft&#x27;s real shape, other aircraft or the ground.</li>
+<li>Single AF focuses once on what is at the AF point and keeps that spot with the marker.</li>
+<li>Tracking AF: click &#x27;Click to track&#x27;, then click the thing on the screen. A part of your aircraft (say, the left engine), another aircraft or a spot on the ground stays in focus as everything moves. Right-click cancels.</li>
+<li>Manual (MF): you set the distance. Hold Nearer / Further; bind xptrailercam/focus_near and focus_far to keys or joystick buttons to use them like a focus ring.</li>
+<li>AF point: normally the centre. &#x27;Click to place&#x27; puts it on a subject near the edge; fine-tune with the numbers.</li>
+<li>Focus trim: added to the distance in every mode (e.g. +1.5 m to move from the nose to the windscreen).</li>
+<li>What AF can see: your aircraft from the .obj files in its .acf (panels, seats, yokes, fuselage, wings), so cockpit instruments work; other aircraft as spheres; the terrain. Scenery objects such as airport buildings cannot be seen (plugins cannot read where they are): place the marker by hand.</li>
+</ul>
+<h2 id="s7">7. THE 3-D MARKER AND RACK FOCUS</h2><ul>
+<li>&#x27;Focus on the centre (AF)&#x27; places the marker on what is at the AF point and focuses there.</li>
+<li>&#x27;Marker at the focus distance&#x27; places it at the current focus distance and focuses there.</li>
+<li>The marker can ride on the aircraft (wing tip, engine) or stay on the ground (signs, buildings).</li>
+<li>Nudge it with the numbers or Nearer / Further; double-click to type.</li>
+<li>Rack focus: on &#x27;Per-shot focus&#x27;, give a shot different start and end targets; the focus moves between 25 % and 75 % of the shot (e.g. instruments -&gt; runway outside).</li>
+</ul>
+<h2 id="s8">8. LOOK (COLOUR, FILTERS, LENS EFFECTS)</h2><ul>
+<li>White balance works like a camera&#x27;s: higher = warmer, lower = cooler, 6500 K = unchanged. Preset buttons included.</li>
+<li>Tint: green (-) to magenta (+).</li>
+<li>Brightness in stops (+1 = twice as bright), applied last.</li>
+<li>Contrast and saturation: 100 % = unchanged; saturation 0 % = black and white.</li>
+<li>Filters: Mono, Sepia, Vivid, Cool, Warm, Cinematic, Faded film, Hard mono, Dusk, Night blue, with a strength control; they combine with the adjustments.</li>
+<li>Vignette and film grain are drawn over the picture by the plugin and show in recordings and photos.</li>
+<li>Bloom: glow around bright lights (experimental).</li>
+<li>&#x27;Reset every look setting&#x27; restores X-Plane&#x27;s colours; disabling the plugin restores them too.</li>
+</ul>
+<h2 id="s9">9. RECORDING (MP4)</h2><ol>
+<li>On the Studio tab choose the frame rate (30 / 60 fps), sound (Off / X-Plane only / Everything) and quality (Standard / High / Highest).</li>
+<li>By hand: &#x27;● Rec&#x27; at the top or &#x27;● Start recording&#x27; on the Studio tab; press again to stop and save.</li>
+<li>With shots: switch on &#x27;Record automatically while shots play&#x27;. Recording starts the moment you press Play and stops when playback ends. &#x27;Play all&#x27; makes one video of the whole sequence.</li>
+<li>Files go to X-Plane 12/Output/XPTrailerCam, named by date and time (&#x27;Open folder&#x27;).</li>
+</ol>
+<ul>
+<li>Keep &#x27;Hide this window while recording&#x27; on so the window is not filmed; guides and focus marks hide too.</li>
+<li>How it works: Windows desktop duplication grabs the X-Plane window and your graphics card&#x27;s H.264 encoder saves it (X-Plane does not give plugins its Vulkan frames). Sound comes from Windows loopback capture (WASAPI) as AAC in the same MP4; &#x27;X-Plane only&#x27; records just X-Plane&#x27;s process (Windows 10 2004+, otherwise everything); silence is filled by the clock so sound stays in sync. Anything covering the window is filmed. Exclusive full screen may block it: use windowed or borderless. Up to 4096 x 2304.</li>
+</ul>
+<h2 id="s10">10. PHOTOS, PAUSE, FRAME STEP, COUNTDOWN</h2><ul>
+<li>Take a picture hides the window and guides for a moment and saves an X-Plane screenshot (X-Plane 12/Output/screenshots).</li>
+<li>Pause stops the simulator so you can compose at leisure; the camera still moves.</li>
+<li>Step: one frame while paused; a short slow play in replay. Step back works in replay only.</li>
+<li>Countdown: with 3 / 5 / 10 s the Play buttons count down in the middle of the screen first.</li>
+<li>Mouse cursor (Studio tab): Always / Hide while shooting (playing, recording, countdown, clean mode) / Always hide. It always shows over this window. Recordings never contain the cursor.</li>
+</ul>
+<h2 id="s11">11. AIRCRAFT CONTROLS AND PHOTO SPOTS</h2><ul>
+<li>Lights: landing, taxi, nav, beacon and strobe toggle on each click.</li>
+<li>Gear, flaps and speed brake by button.</li>
+<li>Control surfaces and nose wheel: hold the elevator, ailerons and rudder (nose wheel on the ground) at an angle. They do not move while paused: resume briefly, then pause. Release before flying.</li>
+<li>Photo spots: save where the aircraft sits and return later with Go (like X-Plane&#x27;s relocation, engines running).</li>
+</ul>
+<h2 id="s12">12. SCENE (SLOW MOTION, TIME, WEATHER, CLEAN MODE)</h2><ul>
+<li>Slow motion: replay a flown scene (Start replay -&gt; Rewind -&gt; Slow play) and play your shot meanwhile. &#x27;Camera speed&#x27; slows the camera to 25 % / 50 %.</li>
+<li>Time: buttons for dawn to night and +/- 1 / 15 minute steps.</li>
+<li>Weather: switches X-Plane&#x27;s weather preset; clouds take a moment.</li>
+<li>Clean mode hides this window, guides, focus marks and the yoke; come back with the xptrailercam/clean_mode key or Plugins &gt; XPTrailerCam &gt; Clean mode.</li>
+</ul>
+<h2 id="s13">13. KEY AND JOYSTICK BINDINGS</h2><ul>
+<li>In X-Plane Settings &gt; Keyboard (or Joystick) search &#x27;xptrailercam&#x27; to bind:</li>
+<li>toggle_window / play_selected / play_sequence / stop / play_countdown / record / photo / photo_pause / frame_step</li>
+<li>focus_near / focus_far (hold to pull focus) / af_once / pick_focus</li>
+<li>manual_toggle and the move / look / zoom keys / precise (hold for 1/10 steps) / clean_mode</li>
+</ul>
+<h2 id="s14">14. WHAT X-PLANE 12 DOES NOT ALLOW</h2><ul>
+<li>Chromatic aberration, lens distortion and real motion blur: X-Plane does not give plugins the rendered image. Panning moves can be made with the follow cameras.</li>
+<li>AF on scenery buildings (.obj): plugins cannot read where they are placed; place the marker by hand.</li>
+<li>Doors, dirt and damage: every aircraft does them differently.</li>
+<li>A list of real-world spots, placing several aircraft or people: no common X-Plane mechanism (use photo spots).</li>
+<li>Blur and colour use X-Plane&#x27;s internal (unpublished) art controls and may stop working after an X-Plane update.</li>
+</ul>
+<h2 id="s15">15. TROUBLESHOOTING</h2><ul>
+<li>Window black or empty: Plugins &gt; XPTrailerCam &gt; &#x27;Window black or empty?&#x27;.</li>
+<li>The camera stopped by itself: changing the view stops it for safety; play again.</li>
+<li>No blur or colour: check whether a tab says &#x27;not available&#x27;.</li>
+<li>Recording does not start: read the red text on the Studio tab; use windowed / borderless; windows above 4096 x 2304 cannot be recorded.</li>
+<li>AF focuses on the wrong thing: &#x27;Reload the shapes&#x27; on the Focus tab, or check the AF point.</li>
+<li>Log: lines starting with [XPTrailerCam] in X-Plane 12/Log.txt; attach this file to bug reports.</li>
+</ul>
+<p class="foot">This page opens from the plug-in&#x27;s Help tab. It is generated from tools/help_content.py.</p></body></html>
