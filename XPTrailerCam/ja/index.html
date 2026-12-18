@@ -1,11 +1,11 @@
-<!DOCTYPE html><html lang='ja'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XPTrailerCam 操作手順書 (v0.4)</title><style>body{font-family:'Yu Gothic UI','Segoe UI',sans-serif;background:#161616;color:#e8e8e8;max-width:900px;margin:32px auto;padding:0 20px;line-height:1.75}
+<!DOCTYPE html><html lang='ja'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XPTrailerCam 操作手順書 (v0.4.1)</title><style>body{font-family:'Yu Gothic UI','Segoe UI',sans-serif;background:#161616;color:#e8e8e8;max-width:900px;margin:32px auto;padding:0 20px;line-height:1.75}
 h1{color:#ee7da0;border-bottom:2px solid #5c1c2e;padding-bottom:8px}h2{color:#ee7da0;margin-top:40px;border-left:5px solid #ee7da0;padding-left:10px}
 a{color:#f0b0c4}code{background:#2a2a2a;border-radius:4px;padding:1px 6px;color:#ffd0a0}li{margin:5px 0}
 .toc{background:#202020;border-radius:8px;padding:12px 24px}.note{background:#2a1820;border-left:4px solid #ee7da0;padding:10px 14px}
 .langs{float:right;font-size:14px;margin-top:6px}.langs a,.langs b{margin-left:12px}
 .foot{color:#888;font-size:13px;margin:48px 0 24px;border-top:1px solid #333;padding-top:12px}
 @media (max-width:600px){body{margin:16px auto;padding:0 14px}.langs{float:none;display:block;margin-bottom:8px}}
-@media print{body{background:#fff;color:#000}.langs,.toc{display:none}h1,h2{color:#000}}</style></head><body><div class="langs"><b>日本語</b><a href="../en/">English</a><a href="../ru/">Русский</a></div><h1>XPTrailerCam 操作手順書 (v0.4)</h1><p>X-Plane 12 でトレーラー(紹介動画)を撮るためのカメラワーク・プラグインです。ショット(カメラの動き1つ分)を作って並べ、ボタン1つで再生・録画します。</p><div class="toc"><b>目次</b><ol style="list-style:none;padding-left:0"><li><a href="#s0">0. 最初に知っておくこと</a></li><li><a href="#s1">1. はじめての撮影(3分)</a></li><li><a href="#s2">2. ショットとウェイポイント(カメラの通り道)</a></li><li><a href="#s3">3. 便利な作り方(追従・オービット・機材)</a></li><li><a href="#s4">4. 構図とレンズ</a></li><li><a href="#s5">5. ピント(ぼかし)の基本</a></li><li><a href="#s6">6. AF(オートフォーカス)とピントの自由な操作</a></li><li><a href="#s7">7. 3Dマーカーとピント送り</a></li><li><a href="#s8">8. 画づくり(色・フィルター・レンズ効果)</a></li><li><a href="#s9">9. 録画(MP4)</a></li><li><a href="#s10">10. 写真・一時停止・コマ送り・カウントダウン</a></li><li><a href="#s11">11. 機体の操作と撮影地</a></li><li><a href="#s12">12. 環境(スロー・時刻・天気・撮影モード)</a></li><li><a href="#s13">13. キー・ジョイスティックの割り当て</a></li><li><a href="#s14">14. X-Plane 12 の仕組み上できないこと</a></li><li><a href="#s15">15. 困ったとき</a></li></ol></div>
+@media print{body{background:#fff;color:#000}.langs,.toc{display:none}h1,h2{color:#000}}</style></head><body><div class="langs"><b>日本語</b><a href="../en/">English</a><a href="../ru/">Русский</a></div><h1>XPTrailerCam 操作手順書 (v0.4.1)</h1><p>X-Plane 12 でトレーラー(紹介動画)を撮るためのカメラワーク・プラグインです。ショット(カメラの動き1つ分)を作って並べ、ボタン1つで再生・録画します。</p><div class="toc"><b>目次</b><ol style="list-style:none;padding-left:0"><li><a href="#s0">0. 最初に知っておくこと</a></li><li><a href="#s1">1. はじめての撮影(3分)</a></li><li><a href="#s2">2. ショットとウェイポイント(カメラの通り道)</a></li><li><a href="#s3">3. 便利な作り方(追従・オービット・機材)</a></li><li><a href="#s4">4. 構図とレンズ</a></li><li><a href="#s5">5. ピント(ぼかし)の基本</a></li><li><a href="#s6">6. AF(オートフォーカス)とピントの自由な操作</a></li><li><a href="#s7">7. 3Dマーカーとピント送り</a></li><li><a href="#s8">8. 画づくり(色・フィルター・レンズ効果)</a></li><li><a href="#s9">9. 録画(MP4)</a></li><li><a href="#s10">10. 写真・一時停止・コマ送り・カウントダウン</a></li><li><a href="#s11">11. 機体の操作と撮影地</a></li><li><a href="#s12">12. 環境(スロー・時刻・天気・撮影モード)</a></li><li><a href="#s13">13. キー・ジョイスティックの割り当て</a></li><li><a href="#s14">14. X-Plane 12 の仕組み上できないこと</a></li><li><a href="#s15">15. 困ったとき</a></li></ol></div>
 <h2 id="s0">0. 最初に知っておくこと</h2><ul>
 <li>ウィンドウは X-Plane のメニュー プラグイン &gt; XPTrailerCam &gt; Show / hide window で開きます。</li>
 <li>どのボタン・数値も、マウスを乗せるとウィンドウ一番下の帯に「何が起きるか」が出ます。迷ったらまず乗せてください。</li>
@@ -103,7 +103,7 @@ a{color:#f0b0c4}code{background:#2a2a2a;border-radius:4px;padding:1px 6px;color:
 <li>一時停止: シミュレーターを止めてじっくり構図を作れます。止めたままカメラは自由に動かせます。</li>
 <li>1コマ進む: 一時停止中は1フレームだけ進めます。リプレイ中は一瞬再生して止めます。シャッターチャンス探しに。1コマ戻るはリプレイ中だけ使えます。</li>
 <li>カウントダウン: 3/5/10 秒を選ぶと、再生ボタンを押したあと画面中央に数字を出してから再生します。リプレイの開始と合わせたいときに。</li>
-<li>マウスカーソル: [撮影] タブで いつも表示 / 撮影中は隠す(再生中・録画中・カウントダウン中・撮影モード中)/ いつも隠す を選べます。このウィンドウの上ではいつも表示されます。録画にはカーソルは写りません。</li>
+<li>マウスカーソル: [撮影] タブで いつも表示(既定・おすすめ)/ 撮影中は隠す(再生中・録画中・カウントダウン中・撮影モード中)/ いつも隠す を選べます。このプラグインの録画と写真にはカーソルは写らないので、隠す必要があるのは OBS など別のソフトで画面を録るときだけです。このウィンドウの上ではいつも表示されます。</li>
 </ul>
 <h2 id="s11">11. 機体の操作と撮影地</h2><ul>
 <li>灯火: 着陸灯・誘導路灯・航法灯・ビーコン・ストロボを押すたびにオン/オフ。</li>
